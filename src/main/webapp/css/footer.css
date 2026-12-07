@@ -1,0 +1,26 @@
+:root{
+    --fond-principale:#F8F7F4;
+    --fond-secondaire:#F0EFEC;
+    --text-principale:#111111;
+    --text-secondaire:#6B6B6B;
+    --style:#acacac;
+    --accent:#C8A951;
+    --accent-sombre:#1A1A1A;
+    --bordure:#DEDEDE;
+    --font-titre:"Playfair Display";
+    --font-text:"Montserrat";
+}
+.footer{
+    background-color: var(--text-secondaire);
+    color: var(--accent-sombre);
+    padding-top: 10vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10vh;
+}
+.infosDeveloppeur{
+    border: 2px solid var(--fond-principale);
+    border-radius: 20px;
+}

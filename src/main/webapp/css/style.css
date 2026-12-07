@@ -1,0 +1,104 @@
+:root{
+    --fond-principale:#F8F7F4;
+    --fond-secondaire:#F0EFEC;
+    --text-principale:#111111;
+    --text-secondaire:#6B6B6B;
+    --style:#acacac;
+    --accent:#C8A951;
+    --accent-sombre:#1A1A1A;
+    --bordure:#DEDEDE;
+    --font-titre:"Playfair Display";
+    --font-text:"Montserrat";
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--fond-principale);
+    margin: 0;
+    padding:15vh 0 0 0;
+}
+header{
+    box-shadow: 0 4px 5px 1px var(--style);
+    z-index: 100;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top:0;
+    background-color: var(--fond-principale);
+    
+}
+footer{
+    z-index:1;
+    position: relative;
+}
+
+
+a{
+    color:var(--accent-sombre) ;
+    position: relative;
+    text-align: center ;
+    display: inline-block;
+    padding:2px;
+    text-decoration: none;
+    width: 100%;
+    transition :transform 0.3s ease;
+}
+a:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+}
+a::after{
+    content:"";
+    position: absolute;
+    margin-left: 20%;
+    bottom: 0;
+    left:0;
+    height: 2px;
+    width:0;
+    background: var(--accent);
+    transition :width 0.3s ease;
+}
+h1,h2,h3,h4{
+    font-family: var(--font-titre);
+    margin: 0;
+}
+p{
+    font-family: var(--font-text);
+}
+div.full-separator{
+    height: 2px;
+    width: 100%;
+    background-color: var(--style);
+    margin:0;
+}
+div.y-separator{
+    width:5px;
+    height: 100%;
+    background-color: var(--style);
+    margin: 0;
+}
+.sing-in-client{
+    background-color: rgba(94, 92, 92, 0.685);
+    color:rgb(5, 5, 5);
+}
+.sing-in-client:hover{
+    background-color: black;
+    color:white;
+}
+#index-accueil{
+    height:85vh;
+    width: 100%;
+    scroll-margin-top: 15vh;
+}
+#collection,#index-main{
+    scroll-margin-top: 100px;
+}
+
+
+@media (max-width:786px){
+    body{
+        margin:0;
+        padding:10vh 0 0 0;
+    }
+}

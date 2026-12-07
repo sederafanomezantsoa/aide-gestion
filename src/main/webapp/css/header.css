@@ -1,0 +1,115 @@
+:root{
+    --fond-principale:#F8F7F4;
+    --fond-secondaire:#F0EFEC;
+    --text-principale:#111111;
+    --text-secondaire:#6B6B6B;
+    --style:#acacac;
+    --accent:#C8A951;
+    --accent-sombre:#1A1A1A;
+    --bordure:#DEDEDE;
+    --font-titre:"Playfair Display";
+    --font-text:"Montserrat";
+}
+header img.mini-logo{
+    height: 70px ;
+}
+header div.container{
+    height:10vh;
+    background-color: var(--fond-secondaire);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header div.container-1{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    width: 45%;
+}
+nav{
+    display:flex;
+    align-items: center;
+    justify-items: center;
+    margin-right: 2%;
+    width: 45%;
+    height: 100%;
+}
+/*
+nav a{
+    position: relative;
+    text-align: center;
+    display: inline-block;
+    padding:2px;
+    text-decoration: none;
+    width: 100%;
+    transition :transform 0.3s ease;
+}
+nav a:hover{
+    transform: scale(1.1);
+}
+nav a::after{
+    content:"";
+    position: absolute;
+    margin-left: 20%;
+    bottom: 0;
+    left:0;
+    height: 2px;
+    width:0;
+    background: var(--theme);
+    /*transition: <propriété> <durée> <fonction-de-timing> <délai>;*/
+   /* transition :width 0.3s ease;
+    
+}*/
+nav a:hover::after{    
+    width:60%;
+    
+}
+header div div.administration{
+    height: 5vh;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    padding: 0;
+    width: 25vw;
+    background-color: var(--fond-secondaire);
+}
+header div.administration p{
+    margin: 0;
+}
+
+header div.admin-container{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+#nav-0{
+    min-width: 200px;
+}
+.icone-menu{
+    margin-right: 30px;
+    padding: 5px;
+    border-radius: 50px;
+    border: 2px solid var(--accent);
+}
+@media (max-width:786px) {
+    .big-screen{
+        display: none !important;
+    }
+    .container-1{
+        width: 100%;
+    } 
+    header div.container-1{
+        width: 70%;
+        justify-content: start;
+
+    }  
+    header img.mini-logo{
+        height: 50px ;
+    }
+
+}
+@media (min-width:787px) {
+    .small-screen{
+        display: none;    
+    }
+}
