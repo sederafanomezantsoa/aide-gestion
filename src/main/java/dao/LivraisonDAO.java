@@ -5,9 +5,15 @@ import java.sql.*;
 import java.util.*;
 
 public class LivraisonDAO {
-    private final Connection conn;
+    private Connection conn;
 
-    public LivraisonDAO(Connection conn) { this.conn = conn; }
+    public LivraisonDAO() { try {
+		this.conn = Connector.getConnection();
+	} catch (ClassNotFoundException e) {
+		e.printStackTrace();
+	} catch (SQLException e) {
+		e.printStackTrace();
+	} }
 
     private Livraison map(ResultSet rs) throws SQLException {
         return new Livraison(rs.getInt("id_livraison"), rs.getInt("frais"), rs.getInt("id_commande"));

@@ -1,25 +1,25 @@
 package service;
 
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import dao.Connector;
-import model.Commande;
-import model.Details;
+import dao.LivraisonDAO;
 import model.Livraison;
 
+
 public class ServiceLivraison {
-	public void ajouterLivraison(Livraison livraison) throws ClassNotFoundException {
-		int frais = livraison.getFrais();
-		int commande = livraison.getIdCommande();
-		List<Details>details = new ArrayList<>();
-		
-		try(Connection con = Connector.getConnection()){
-			
-		}catch (ClassNotFoundException | SQLException e){
-			e.printStackTrace();
+	LivraisonDAO livDao = new LivraisonDAO();
+	public void ajouterLivraison(Livraison liv) throws ClassNotFoundException,ServiceLivraisonException ,SQLException{
+		if(liv.getFrais()<3000 || liv.getIdCommande()<=0) {
+			throw new ServiceLivraisonException("erreur !!  frais trop bas ou id du livraison non compatible");
 		}
+		livDao.ajouter(liv);
 	}
+	public List<Livraison> trouverTousLivraison() throws SQLException{
+		List<Livraison> livs = new ArrayList<>();
+		livs = livDao.trouverTous();
+		return livs;
+	}
+	
 }

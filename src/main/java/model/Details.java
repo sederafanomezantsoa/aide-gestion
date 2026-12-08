@@ -45,7 +45,7 @@ public class Details{
 		if(marque.isBlank() || marque.length()<=0 || marque.isEmpty() || marque == null) {
 			throw new DetailsException("Erreur sur le marque ajouté");
 		}else {
-			this.couleur = marque;
+			this.marque = marque;
 		}
 	}
 	public void setIdCommande(int id) throws DetailsException {

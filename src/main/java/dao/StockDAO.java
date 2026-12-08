@@ -15,7 +15,7 @@ public class StockDAO {
 
     private Stock map(ResultSet rs) throws SQLException {
         return new Stock(rs.getInt("id_stock"), rs.getString("couleur"), rs.getString("taille"),
-                rs.getInt("nombre"));
+                rs.getInt("nombre"),rs.getInt("prix_unitaire"));
     }
 
     public int ajouter(Stock s) throws SQLException {
@@ -73,11 +73,15 @@ public class StockDAO {
             }
         }
         else if (nombre>=0) {
-            String sql = "SELECT * FROM stock where nombre <= ?";
+        	
+            String sql = "SELECT * FROM stock where nombre >= ? AND couleur = ? AND taille = ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
             	ps.setInt(1,nombre);
+            	ps.setString(2, couleur);
+            	ps.setString(3, taille);
             	ResultSet rs = ps.executeQuery();
                 while (rs.next()) liste.add(map(rs));
+                System.out.println("on est là");
             }
         }
         else {

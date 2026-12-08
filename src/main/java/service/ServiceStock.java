@@ -19,7 +19,6 @@ public class ServiceStock{
 		}
 		return stock;
 	}
-	
 	public void ajouterStock(Stock s) {
 		try {
 			sdao.ajouter(s);

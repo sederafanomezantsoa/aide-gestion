@@ -2,7 +2,7 @@ package dao;
 import java.sql.*;
 
 public class Connector {
-	public static final String server = "jdbc:mysql://localhost:3306/java";
+	public static final String server = "jdbc:mysql://localhost:3306/gestion";
 	public static final String user ="sedera";
 	public static final String pw ="TJ @sedera";
 	

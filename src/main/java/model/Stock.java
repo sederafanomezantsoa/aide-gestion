@@ -63,19 +63,12 @@ public class Stock{
 	
 	
 	public Stock() {}
-	public Stock(int idStock,String couleur,String taille,int nombre) {
+	public Stock(int idStock,String couleur,String taille,int nombre,int prix_unitaire) {
 		try {
 			setCouleur(couleur);
 			setTaille(taille);
 			setNombre(nombre);
 			setIdStock(idStock);
-			int prix_unitaire=0;
-			if(taille =="M"|| taille=="L") {
-				prix_unitaire = 20000;
-			}
-			else if(taille=="XL") {
-				prix_unitaire = 22000;
-			}
 			setPrixUnitaire(prix_unitaire);
 		}catch (StockException e) {
 			e.printStackTrace();

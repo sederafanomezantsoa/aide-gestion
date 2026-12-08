@@ -9,21 +9,22 @@ import java.util.*;
 public class CommandeDAO {
     private Connection conn;
     private Commande map(ResultSet rs) throws SQLException, CommandeException{
-    	Commande c = new Commande("x","x",0,0);
     	try {
-    		c = new Commande(rs.getString("lieu"),rs.getString("date"),rs.getInt("total_avec_frais"),rs.getInt("id_user"));
+    		Commande c = new Commande(rs.getString("lieu"),rs.getString("date"),rs.getInt("total_avec_frais"),rs.getInt("id_user"));
+    		c.setIdCommande(rs.getInt("id_commande"));
+    		return c;
+    		
     	}catch (SQLException e) {
     		e.printStackTrace();
+    		return null;
     	}
-    	return c;
     }
-    
-
     public CommandeDAO() { try {
 		this.conn = Connector.getConnection();
 	} catch (ClassNotFoundException | SQLException e) {
 		e.printStackTrace();
-	} }
+	} 
+}
 
     public int ajouter(Commande c) throws SQLException {
         String sql = "INSERT INTO commande (lieu, `date`, statut, total_avec_frais, id_user) VALUES (?, ?, ?, ?, ?)";
@@ -47,6 +48,20 @@ public class CommandeDAO {
                 return rs.next() ? Optional.of(map(rs)) : Optional.empty();
             }
         }
+    }
+    
+    public Commande trouverDernierAjouter() throws SQLException, CommandeException {
+    	
+        try (PreparedStatement ps = conn.prepareStatement("select * from commande order by id_commande DESC limit 1")) {
+            try (ResultSet rs = ps.executeQuery()) {
+            	if(rs.next()) {
+            		return map(rs);
+            	}
+            	return null;
+            }
+            
+        }
+        
     }
 
     public List<Commande> trouverParUser(int idUser) throws SQLException, CommandeException {
