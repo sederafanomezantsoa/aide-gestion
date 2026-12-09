@@ -11,6 +11,7 @@ public class ServiceComptable{
 	ServiceStock sStock = new ServiceStock();
 	
 	ServiceLivraison sLiv = new ServiceLivraison();
+	LivraisonDAO livDao = new LivraisonDAO();
 	CommandeDAO comDao = new CommandeDAO();
 	DetailsDAO detDao = new DetailsDAO();
 	public void ajouterCommande(Commande commande,List<Details> details) throws ServiceComptableException, CommandeException, DetailsException, ServiceStockException, StockException {
@@ -18,6 +19,8 @@ public class ServiceComptable{
 			comDao.ajouter(commande);
 			boolean detailsAjouter = false;
 			Commande dernierCommande = comDao.trouverDernierAjouter();
+			Livraison L = new Livraison(3000,commande.getIdCommande()); //3000 par default
+			livDao.ajouter(L);
 			for(Details d : details) {
 				d.setIdCommande(dernierCommande.getIdCommande());
 				List<Stock> stock = sStock.getStock(d.getCouleur(), d.getTaille(), 0);
@@ -36,6 +39,12 @@ public class ServiceComptable{
 				}
 				if(!detailsAjouter) {
 					comDao.supprimer(d.getIdCommande());
+					try {
+						livDao.supprimer(livDao.trouverDernierAjouter().getIdLivraison());
+					} catch (LivraisonException e) {
+						e.printStackTrace();
+					}
+					
 				}else{
 					System.out.println("Ajouter reussi");
 				}
@@ -44,7 +53,23 @@ public class ServiceComptable{
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new ServiceComptableException("erreur lors de l ajouter commande");
-			
 		}
 	 }
+	
+	public void modifierCommande(Commande com,List<Details> details) throws ServiceComptableException, SQLException{
+		comDao.modifier(com);
+		for(Details d:details) {
+			detDao.modifier(d);
+		}
+	}
+	public void modifierCommande(Commande com) throws ServiceComptableException, SQLException{
+		comDao.modifier(com);
+	}
+	public void supprimerCommande(Commande com,List<Details> details) throws ServiceComptableException,SQLException{
+		comDao.supprimer(com.getIdCommande());
+		for(Details d:details) {
+			detDao.supprimer(d.getIdDetails());
+		}
+	}
+	
 }

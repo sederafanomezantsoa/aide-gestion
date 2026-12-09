@@ -1,6 +1,8 @@
 package dao;
 
 import model.Livraison;
+import model.LivraisonException;
+
 import java.sql.*;
 import java.util.*;
 
@@ -16,7 +18,7 @@ public class LivraisonDAO {
 	} }
 
     private Livraison map(ResultSet rs) throws SQLException {
-        return new Livraison(rs.getInt("id_livraison"), rs.getInt("frais"), rs.getInt("id_commande"));
+        return new Livraison(rs.getInt("frais"), rs.getInt("id_commande"));
     }
 
     public int ajouter(Livraison l) throws SQLException {
@@ -73,5 +75,18 @@ public class LivraisonDAO {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         }
+    }
+    public Livraison trouverDernierAjouter() throws SQLException, LivraisonException {
+    	
+        try (PreparedStatement ps = conn.prepareStatement("select * from livraison order by id_commande DESC limit 1")) {
+            try (ResultSet rs = ps.executeQuery()) {
+            	if(rs.next()) {
+            		return map(rs);
+            	}
+            	return null;
+            }
+            
+        }
+        
     }
 }

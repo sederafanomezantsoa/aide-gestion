@@ -5,11 +5,10 @@ public class Livraison{
 	private int idCommande;
 	private int id;
 	
-	public Livraison(int id,int frais,int commande) {
+	public Livraison(int frais,int commande) {
 		try {
 			setFrais(frais);
 			setIdCommande(commande);
-			setIdLivraison(id);
 		}catch(LivraisonException e) {
 			e.printStackTrace();	
 		}
@@ -21,6 +20,7 @@ public class Livraison{
 			this.frais = frais;
 		}
 	}
+	
 	public void setIdLivraison(int id) {
 		this.id = id;
 	}

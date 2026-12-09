@@ -84,8 +84,6 @@ public class DetailsDAO {
             return ps.executeUpdate() > 0;
         }
     }
-
-    /** Total des lignes d'une commande (hors frais de livraison). */
     public int totalCommande(int idCommande) throws SQLException {
         String sql = "SELECT COALESCE(SUM(nombre * prix_unitaire), 0) FROM details_commande WHERE id_commande = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {

@@ -21,5 +21,20 @@ public class ServiceLivraison {
 		livs = livDao.trouverTous();
 		return livs;
 	}
-	
+	public void updateLivraison(Livraison L) throws ServiceLivraisonException {
+		try {
+			livDao.modifier(L);
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new ServiceLivraisonException("modification de livraison failed");
+		}
+	}
+	public void deleteLivraison(int idLivraison) throws ServiceLivraisonException {
+		try {
+			livDao.supprimer(idLivraison);
+		}catch (SQLException e){
+			e.printStackTrace();
+			throw new ServiceLivraisonException("suppression de livraison failed");
+		}
+	}
 }

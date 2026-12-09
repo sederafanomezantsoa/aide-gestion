@@ -60,8 +60,8 @@ public class User{
 		}
 	}
 	
-	public void setContact(String num) throws UserException {
-		if(num.isBlank() || num.trim().length()<10 || num.isEmpty()) {
+	public void setContact(String nom) throws UserException {
+		if(nom.isBlank() || nom.trim().length()<10 || nom.isEmpty()) {
 			throw new UserException("l action ajouter contact n est pas réussi ,le contact n est pas valide");
 		}else {
 			this.nom = nom;
@@ -93,21 +93,6 @@ public class User{
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

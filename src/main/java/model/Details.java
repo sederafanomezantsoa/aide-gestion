@@ -6,6 +6,7 @@ public class Details{
 	private int nombre;
 	private String marque;
 	private int idCommande;
+	private int idDetails;
 	
 	public Details(String couleur,String taille,int nombre,String marque,int idCommande) throws DetailsException {
 		if(couleur.isEmpty() || taille.isEmpty() || nombre <=0 || marque.isEmpty()) {
@@ -51,8 +52,18 @@ public class Details{
 	public void setIdCommande(int id) throws DetailsException {
 		this.idCommande = id;
 	}
+	public void setIdDetails(int id) throws DetailsException {
+		if(id>0) {
+			this.idDetails=id;
+		}else {
+			throw new DetailsException("ERREUR !!! insert id details fail");
+		}
+		
+	}
 	
-	
+	public int getIdDetails() {
+		return this.idDetails;
+	}
 	public String getCouleur() {
 		return this.couleur;
 	}
