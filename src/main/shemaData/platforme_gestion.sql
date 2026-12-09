@@ -160,6 +160,47 @@ LOCK TABLES `user` WRITE;
 INSERT INTO `user` VALUES (1,'Amrani','y.amrani@mail.com','pass123','client','11111'),(2,'Benali','s.benali@mail.com','pass123','client','22222'),(3,'El Fassi','o.elfassi@mail.com','pass123','client','33333'),(4,'Dubois','m.dubois@mail.com','pass123','client','44444'),(5,'Martin','p.martin@mail.com','pass123','client','55555'),(6,'Tazi','l.tazi@mail.com','pass123','client','66666'),(7,'Alaoui','k.alaoui@mail.com','pass123','client','77777'),(8,'Chraibi','n.chraibi@mail.com','pass123','client','88888'),(9,'Moreau','s.moreau@mail.com','pass123','client','99999'),(10,'Bennani','h.bennani@mail.com','pass123','client','10101'),(11,'Idrissi','s.idrissi@mail.com','pass123','client','20202'),(12,'Garcia','c.garcia@mail.com','pass123','client','30303'),(13,'Berrada','y.berrada@mail.com','pass123','client','40404'),(14,'Lahlou','a.lahlou@mail.com','pass123','client','50505'),(15,'Dupont','j.dupont@mail.com','pass123','client','60606'),(16,'Admin','admin@mail.com','admin123','admin','00000'),(17,'Assist','assist@mail.com','assist123','assistant','00001');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Temporary view structure for view `vue_commandes_resume`
+--
+
+DROP TABLE IF EXISTS `vue_commandes_resume`;
+/*!50001 DROP VIEW IF EXISTS `vue_commandes_resume`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vue_commandes_resume` AS SELECT 
+ 1 AS `id_commande`,
+ 1 AS `lieu`,
+ 1 AS `date_commande`,
+ 1 AS `statut`,
+ 1 AS `total_avec_frais`,
+ 1 AS `id_user`,
+ 1 AS `nom_client`,
+ 1 AS `email_client`,
+ 1 AS `contact_client`,
+ 1 AS `nombre_lignes`,
+ 1 AS `quantite_totale`,
+ 1 AS `frais_livraison`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Final view structure for view `vue_commandes_resume`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vue_commandes_resume`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`sedera`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `vue_commandes_resume` AS select `c`.`id_commande` AS `id_commande`,`c`.`lieu` AS `lieu`,`c`.`date` AS `date_commande`,`c`.`statut` AS `statut`,`c`.`total_avec_frais` AS `total_avec_frais`,`u`.`id_user` AS `id_user`,`u`.`nom` AS `nom_client`,`u`.`email` AS `email_client`,`u`.`contact` AS `contact_client`,coalesce(`d`.`nombre_articles`,0) AS `nombre_lignes`,coalesce(`d`.`quantite_totale`,0) AS `quantite_totale`,coalesce(`l`.`total_frais_livraison`,0) AS `frais_livraison` from (((`commande` `c` join `user` `u` on((`u`.`id_user` = `c`.`id_user`))) left join (select `details_commande`.`id_commande` AS `id_commande`,count(0) AS `nombre_articles`,sum(`details_commande`.`nombre`) AS `quantite_totale` from `details_commande` group by `details_commande`.`id_commande`) `d` on((`d`.`id_commande` = `c`.`id_commande`))) left join (select `livraison`.`id_commande` AS `id_commande`,sum(`livraison`.`frais`) AS `total_frais_livraison` from `livraison` group by `livraison`.`id_commande`) `l` on((`l`.`id_commande` = `c`.`id_commande`))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -170,4 +211,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 18:15:54
+-- Dump completed on 2026-12-09 14:02:33
