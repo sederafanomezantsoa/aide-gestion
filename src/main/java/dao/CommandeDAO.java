@@ -41,13 +41,25 @@ public class CommandeDAO {
         }
     }
 
-    public Optional<Commande> trouverParId(int id) throws SQLException, CommandeException {
+    public List<Commande> trouverParId(int id) throws SQLException, CommandeException {
+    	List<Commande> unCommande=new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM commande WHERE id_commande = ?")) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+                while (rs.next()) {
+                	String lieu = rs.getString("lieu");
+                	String date = rs.getString("date");
+                	int total_avec_frais = rs.getInt("total_avec_frais");
+                	int idUser = rs.getInt("id_user");
+                	unCommande.add(new Commande(lieu,date,total_avec_frais,idUser));
+                }
             }
         }
+        if(unCommande.size() > 1 ) {
+        	return null;
+        	
+        }
+        return unCommande;
     }
     
     public Commande trouverDernierAjouter() throws SQLException, CommandeException {

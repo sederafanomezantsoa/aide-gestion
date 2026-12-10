@@ -1,9 +1,16 @@
 package model;
 
+import java.sql.SQLException;
+import java.util.List;
+
+import dao.CommandeDAO;
+
 public class Livraison{
 	private int frais;
 	private int idCommande;
 	private int id;
+	private Commande commande;
+    private CommandeDAO comDao = new CommandeDAO();
 	
 	public Livraison(int frais,int commande) {
 		try {
@@ -20,7 +27,13 @@ public class Livraison{
 			this.frais = frais;
 		}
 	}
-	
+	public void setCommande() throws SQLException, CommandeException {
+		List<Commande> commande = comDao.trouverParId(this.id);
+		this.commande = commande.getFirst();
+	}
+	public Commande getCommande() {
+		return this.commande;
+	}
 	public void setIdLivraison(int id) {
 		this.id = id;
 	}

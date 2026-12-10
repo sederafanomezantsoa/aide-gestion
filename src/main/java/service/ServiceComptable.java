@@ -71,5 +71,4 @@ public class ServiceComptable{
 			detDao.supprimer(d.getIdDetails());
 		}
 	}
-	
 }
