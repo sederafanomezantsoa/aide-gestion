@@ -7,13 +7,17 @@ import java.sql.*;
 import java.util.*;
 
 public class UserDAO {
-    private final Connection conn;
+    private  Connection conn;
 
-    public UserDAO(Connection conn) { this.conn = conn; }
+    public UserDAO(){ try {
+		this.conn = Connector.getConnection();
+		} catch (ClassNotFoundException | SQLException e) {
+			e.printStackTrace();
+		}
+    }
 
     private User map(ResultSet rs) throws SQLException, UserException {
-        return new User(rs.getInt("id_user"), rs.getString("nom"), rs.getString("email"),
-                rs.getString("mdp"), rs.getString("role"), rs.getString("contact"));
+        return new User(rs.getString("nom"), rs.getString("email"));
     }
 
     /** Le mot de passe doit déjà être hashé (ex. BCrypt) avant d'arriver ici. */
@@ -52,10 +56,23 @@ public class UserDAO {
 
     public List<User> trouverTous() throws SQLException, UserException {
         List<User> liste = new ArrayList<>();
-        try (Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery("SELECT * FROM `user`")) {
-            while (rs.next()) liste.add(map(rs));
-        }
+        Statement st = conn.createStatement();
+         ResultSet rs = st.executeQuery("SELECT * FROM `user`");
+    	while(rs.next()) {
+	    	 String nom=rs.getString("nom");
+	    	 String email=rs.getString("email");
+	    	 String role=rs.getString("role");
+	    	 String pass=rs.getString("mdp");
+	    	 String contact=rs.getString("contact");
+	    	 String status=rs.getString("status");
+	    	 User u = new User(nom,contact);
+	    	 u.setEmail(email);
+	    	 u.setPass(pass);
+	    	 u.setStatus(status);
+	    	 u.setRole(role);
+	    	 liste.add(u);
+	    	 System.out.println(u.getNom());
+    	}
         return liste;
     }
 

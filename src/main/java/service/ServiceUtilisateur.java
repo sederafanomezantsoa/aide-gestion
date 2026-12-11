@@ -1,5 +1,5 @@
 package service;
-
+import dao.UserDAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,21 +14,18 @@ import model.User;
 import model.UserException;
 
 public class ServiceUtilisateur{
+	UserDAO userDao = new UserDAO();
 	public List<User> listAllUser() throws SQLException, ClassNotFoundException {
 		List<User> users = new ArrayList<>();
-		try (Connection con = Connector.getConnection()){
-			String sql="SELECT * FROM user";
-			PreparedStatement ps = con.prepareStatement(sql);
-			ResultSet rs = ps.executeQuery();
-			while(rs.next()) {
-				String nom = rs.getString("nom");
-				String contact = rs.getString("conatct").trim();
-				users.add(new User(nom,contact));
-			}
-			
+		
+		try {
+			users = userDao.trouverTous();
 		}catch (SQLException e) {
 			e.printStackTrace();
+		} catch (UserException e) {
+			e.printStackTrace();
 		}
+	
 		return users;
 	}
 	

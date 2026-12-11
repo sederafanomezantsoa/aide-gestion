@@ -19,7 +19,7 @@ public class ServiceComptable{
 			comDao.ajouter(commande);
 			boolean detailsAjouter = false;
 			Commande dernierCommande = comDao.trouverDernierAjouter();
-			Livraison L = new Livraison(3000,commande.getIdCommande()); //3000 par default
+			Livraison L = new Livraison(3000,dernierCommande.getIdCommande()); //3000 par default
 			livDao.ajouter(L);
 			for(Details d : details) {
 				d.setIdCommande(dernierCommande.getIdCommande());

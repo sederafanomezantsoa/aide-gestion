@@ -5,18 +5,11 @@ public class User{
 	private String nom;
 	private String email;
 	private String role="client";
-	private String pass;
+	private String pass="00000";
 	private String contact;
+	private String status;
 	
 	
-	public User(int id,String nom,String email,String role,String pass,String contact) throws UserException {
-		setId(id);
-		setNom(nom);
-		setEmail(email);
-		setRole(role);
-		setPass(pass);
-		setContact(contact);
-	}
 	
 	public void setId(int id) throws UserException {
 		if(id>0) {
@@ -67,6 +60,13 @@ public class User{
 			this.nom = nom;
 		}
 	}
+	public void setStatus(String status) throws UserException{
+		if((status.equals("active")) || (status.equals("inactive"))) {
+			this.status = status;
+		}else {
+			throw new UserException("tena tsy tafiditra ny user-status");
+		}
+	}
 	
 	public String getEmail() {
 		return this.email;
@@ -77,17 +77,20 @@ public class User{
 	public String getPass() {
 		return this.pass;
 	}
-	public String getContact() {
+	public String getContact(){
 		return this.contact;
 	}
 	public String getRole() {
 		return this.role;
 	}
+	public String getStatus() {
+		return this.status;
+	}
 	
 	public User(String nom,String contact) {
 		try{
-			setContact(contact);
-			setNom(nom);
+			this.setContact(contact);
+			this.setNom(nom);
 		}catch (UserException e) {
 			e.printStackTrace();
 		}
