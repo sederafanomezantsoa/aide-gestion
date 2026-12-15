@@ -18,6 +18,7 @@ public class LivraisonDAO {
 	} }
 
     private Livraison map(ResultSet rs) throws SQLException {
+    	
         return new Livraison(rs.getInt("frais"), rs.getInt("id_commande"));
     }
 
@@ -42,11 +43,17 @@ public class LivraisonDAO {
         }
     }
 
-    public Optional<Livraison> trouverParCommande(int idCommande) throws SQLException {
+    public List<Livraison> trouverParCommande(int idCommande) throws SQLException {
+    	List<Livraison> livs = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM livraison WHERE id_commande = ?")) {
             ps.setInt(1, idCommande);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            	while(rs.next()) {
+            		Livraison l =map(rs);
+            		l.setIdLivraison(rs.getInt("id_livraison"));
+            		livs.add(l);
+            	}
+            	return livs;
             }
         }
     }

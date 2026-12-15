@@ -9,9 +9,10 @@ import java.util.*;
 public class DetailsDAO {
     private Connection conn;
     private Details map(ResultSet rs) throws SQLException, DetailsException {
-    	Details d=new Details("x","x",0,"x",0);
+    	Details d=new Details("x","x",1,"x",1);
         try {
 			d = new Details(rs.getString("couleur"), rs.getString("taille"), rs.getInt("nombre"),rs.getString("marque"),rs.getInt("id_commande"));
+			d.setIdDetails(rs.getInt("id_detail"));
 		} catch (DetailsException | SQLException e) {
 			e.printStackTrace();
 		}

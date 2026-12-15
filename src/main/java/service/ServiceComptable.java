@@ -3,17 +3,20 @@ package service;
 import model.*;
 
 import java.sql.SQLException;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 
 import dao.*;
 public class ServiceComptable{
 	ServiceStock sStock = new ServiceStock();
 	
+	
 	ServiceLivraison sLiv = new ServiceLivraison();
 	LivraisonDAO livDao = new LivraisonDAO();
 	CommandeDAO comDao = new CommandeDAO();
 	DetailsDAO detDao = new DetailsDAO();
+	ServiceUtilisateur userService = new ServiceUtilisateur();
 	public void ajouterCommande(Commande commande,List<Details> details) throws ServiceComptableException, CommandeException, DetailsException, ServiceStockException, StockException {
 		try {
 			comDao.ajouter(commande);
@@ -71,4 +74,33 @@ public class ServiceComptable{
 			detDao.supprimer(d.getIdDetails());
 		}
 	}
+	public int trouverNombreCommandeDuClient(int idClient) throws ServiceComptableException, SQLException{
+		return comDao.trouverNombreCommandeDuClient(idClient);
+	}
+	public Map<Integer,Map<String ,String>> trouverTous() throws SQLException, CommandeException, UserException{
+		Map<Integer,Map<String,String>> tousCommandes = new HashMap<>();
+		List<Commande> commandes = comDao.trouverTous();
+		for(Commande c:commandes) {
+			Map<String,String> contenueCommande = new HashMap<>();
+			String idCommande = Integer.toString(c.getIdCommande());
+			User u = userService.trouverParId(c.getIdUser());
+			String lieu = c.getLieu();
+			String date = c.getDate();
+			String statut = c.getStatut();
+			String totalAvecFrais = Integer.toString(c.getTotalAvecFrais());
+			
+			contenueCommande.put("idCommande",idCommande);
+			contenueCommande.put("nom", u.getNom());
+			contenueCommande.put("email", u.getEmail());
+			contenueCommande.put("contact", u.getContact());
+			contenueCommande.put("lieu", lieu);
+			contenueCommande.put("date", date);
+			contenueCommande.put("statut", statut);
+			contenueCommande.put("totalAvecFrais", totalAvecFrais);
+			tousCommandes.put(c.getIdCommande(),contenueCommande);
+		}
+		return tousCommandes;
+		
+	}
+	
 }

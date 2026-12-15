@@ -2,16 +2,23 @@ package dao;
 
 import model.Commande;
 import model.CommandeException;
+import model.Details;
+import model.DetailsException;
+import model.Livraison;
+
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
 
 public class CommandeDAO {
     private Connection conn;
+    private DetailsDAO detDao = new DetailsDAO();
+    private LivraisonDAO livDao = new LivraisonDAO();
     private Commande map(ResultSet rs) throws SQLException, CommandeException{
     	try {
     		Commande c = new Commande(rs.getString("lieu"),rs.getString("date"),rs.getInt("total_avec_frais"),rs.getInt("id_user"));
     		c.setIdCommande(rs.getInt("id_commande"));
+    		c.setStatut(rs.getString("statut"));
     		return c;
     		
     	}catch (SQLException e) {
@@ -129,10 +136,40 @@ public class CommandeDAO {
         }
     }
 
-    public boolean supprimer(int id) throws SQLException {
+    public boolean supprimer(int idCommande) throws SQLException {
+    	boolean isOk;
         try (PreparedStatement ps = conn.prepareStatement("DELETE FROM commande WHERE id_commande = ?")) {
-            ps.setInt(1, id);
-            return ps.executeUpdate() > 0;
-        }
+        	List<Details> details = detDao.trouverParCommande(idCommande);
+        	List<Livraison> livs = livDao.trouverParCommande(idCommande);
+			if(details != null && details.size()>0) {
+				for(Details d:details) {
+					detDao.supprimer(d.getIdDetails());
+				}
+			}
+			if(livs != null && livs.size()>0) {
+				for(Livraison l:livs) {
+					livDao.supprimer(l.getIdLivraison());
+				}
+			}
+            ps.setInt(1, idCommande);
+            ps.executeUpdate();
+            isOk = true;
+        } catch (DetailsException e) {
+			e.printStackTrace();
+			isOk = false;
+		}
+        return isOk;
+    }
+    public int trouverNombreCommandeDuClient(int idClient) throws SQLException {
+    	int nombre = 0;
+    	String sql = "select count(*) as nombre_commandes from commande where id_user = ? order by id_user;";
+    	PreparedStatement ps = conn.prepareStatement(sql);
+    	ps.setInt(1, idClient);
+    	ResultSet rs = ps.executeQuery();
+    	while(rs.next()) {
+    		nombre = rs.getInt("nombre_commandes");
+    		break;
+    	}
+    	return nombre;
     }
 }

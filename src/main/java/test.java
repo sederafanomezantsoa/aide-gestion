@@ -6,12 +6,13 @@ import java.util.List;
 import dao.*;
 import service.*;
 
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 public class test {
 
-    public static void main(String[] args) {
-
+    public static void main(String[] args) throws ClassNotFoundException, SQLException, UserException {
+    	ServiceUtilisateur userService = new ServiceUtilisateur();
         ServiceComptable serviceComptable = new ServiceComptable();
         LocalDateTime now = LocalDateTime.now();
         Timestamp timestamp = Timestamp.valueOf(now);
@@ -38,6 +39,9 @@ public class test {
 	   } catch (ServiceComptableException | CommandeException | DetailsException e) {
 			e.printStackTrace();
 	   }
-
+      List<User> users = userService.findUser("a");
+      for(User u:users) {
+    	  System.out.println(u.getNom());
+      }
     }
 }

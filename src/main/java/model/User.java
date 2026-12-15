@@ -30,7 +30,7 @@ public class User{
 	}
 	
 	public void setEmail(String email) throws UserException {
-		if(email.isBlank() || email.length()<=0 || email.isEmpty()  || !email.contains("@") || email ==null) {
+		if(email == null ||email.isBlank() || email.length()<=0 || email.isEmpty()) {
 			throw new UserException("l action ajouter email n est pas réussi ,l email n est pas valide");
 		}else {
 			this.email = email;
@@ -47,17 +47,17 @@ public class User{
 	
 	public void setPass(String pass) throws UserException {
 		if(pass.isBlank() || pass.length()<=3 || pass.isEmpty() || pass==null) {
-			throw new UserException("l action ajouter pass n est pas réussi ,le mot de pass n est pas valide");
+			this.pass = "0000";
 		}else {
 			this.pass = pass;
 		}
 	}
 	
-	public void setContact(String nom) throws UserException {
-		if(nom.isBlank() || nom.trim().length()<10 || nom.isEmpty()) {
+	public void setContact(String contact) throws UserException {
+		if(contact.isBlank()|| contact.isEmpty()) {
 			throw new UserException("l action ajouter contact n est pas réussi ,le contact n est pas valide");
 		}else {
-			this.nom = nom;
+			this.contact = contact;
 		}
 	}
 	public void setStatus(String status) throws UserException{
@@ -87,13 +87,9 @@ public class User{
 		return this.status;
 	}
 	
-	public User(String nom,String contact) {
-		try{
-			this.setContact(contact);
-			this.setNom(nom);
-		}catch (UserException e) {
-			e.printStackTrace();
-		}
+	public User(String nom, String contact) throws UserException {
+	    this.setNom(nom);
+	    this.setContact(contact);
 	}
 }
 

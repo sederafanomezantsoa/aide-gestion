@@ -37,7 +37,6 @@ public class Livraison{
 	public void setIdLivraison(int id) {
 		this.id = id;
 	}
-	
 	public void setIdCommande(int commande) {
 			this.idCommande = commande;
 	}
