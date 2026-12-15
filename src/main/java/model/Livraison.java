@@ -28,8 +28,8 @@ public class Livraison{
 		}
 	}
 	public void setCommande() throws SQLException, CommandeException {
-		List<Commande> commande = comDao.trouverParId(this.id);
-		this.commande = commande.getFirst();
+		Commande commande = comDao.trouverParId(this.id);
+		this.commande = commande;
 	}
 	public Commande getCommande() {
 		return this.commande;

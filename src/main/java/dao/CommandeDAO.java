@@ -48,7 +48,7 @@ public class CommandeDAO {
         }
     }
 
-    public List<Commande> trouverParId(int id) throws SQLException, CommandeException {
+    public Commande trouverParId(int id) throws SQLException, CommandeException {
     	List<Commande> unCommande=new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM commande WHERE id_commande = ?")) {
             ps.setInt(1, id);
@@ -66,7 +66,7 @@ public class CommandeDAO {
         	return null;
         	
         }
-        return unCommande;
+        return unCommande.getFirst();
     }
     
     public Commande trouverDernierAjouter() throws SQLException, CommandeException {

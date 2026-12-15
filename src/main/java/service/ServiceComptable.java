@@ -3,6 +3,7 @@ package service;
 import model.*;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,7 +89,6 @@ public class ServiceComptable{
 			String date = c.getDate();
 			String statut = c.getStatut();
 			String totalAvecFrais = Integer.toString(c.getTotalAvecFrais());
-			
 			contenueCommande.put("idCommande",idCommande);
 			contenueCommande.put("nom", u.getNom());
 			contenueCommande.put("email", u.getEmail());
@@ -96,11 +96,34 @@ public class ServiceComptable{
 			contenueCommande.put("lieu", lieu);
 			contenueCommande.put("date", date);
 			contenueCommande.put("statut", statut);
+			contenueCommande.put("idUser",Integer.toString(u.getIdUser()) );
 			contenueCommande.put("totalAvecFrais", totalAvecFrais);
 			tousCommandes.put(c.getIdCommande(),contenueCommande);
 		}
 		return tousCommandes;
 		
+	}
+	public Commande trouverCommandeParId(int idCommande) throws ServiceComptableException, SQLException, CommandeException{
+		if(idCommande>0) {
+			return comDao.trouverParId(idCommande);
+		}
+		else {
+			return null;
+		}
+	}
+	public List<Details> trouverDetaisDuCommande(int idCommande) throws DetailsException{
+		List<Details> details = new ArrayList<>();
+		if(idCommande <=0) {
+			throw new DetailsException("Erreur, id commande dans trouverDetaisDuCommande n est pas validé");
+		}
+		try {
+			details = detDao.trouverParCommande(idCommande);
+		} catch (SQLException | DetailsException e) {
+			e.printStackTrace();
+		}
+		
+		
+		return details;
 	}
 	
 }
