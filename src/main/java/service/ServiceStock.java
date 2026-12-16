@@ -8,37 +8,56 @@ import model.Stock;
 
 public class ServiceStock{
 	private List<Stock> stock = new  ArrayList<>();
-	private StockDAO sdao = new StockDAO();
+	private StockDAO stockDao = new StockDAO();
 	public ServiceStock(){}
 	public List<Stock> getStock(String couleur,String taille,int nombre) throws ServiceStockException, SQLException{
 		if(couleur==null || couleur.isEmpty() || taille.isEmpty()){
 			throw new ServiceStockException("erreur taille ou couleur vide");
 		}
 		else {
-				stock = sdao.trouverTous(taille, couleur, nombre);
+				stock = stockDao.trouverTous(taille, couleur, nombre);
+				System.out.println(stock.size()+" izy ato @ service");
 		}
+		return stock;
+	}
+	public Stock getStockById(int idStock) throws ServiceStockException, SQLException {
+		if(idStock<0) {
+			throw new ServiceStockException("id stock dans get Stock by id du service stock est incompatible");
+		}
+		Stock stock = stockDao.trouverParId(idStock);
 		return stock;
 	}
 	public void ajouterStock(Stock s) {
 		try {
-			sdao.ajouter(s);
+			stockDao.ajouter(s);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 	}
 	public void updateStock(Stock s) {
 		try {
-			sdao.modifier(s);
+			stockDao.modifier(s);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 	}
 	public void deleteStock(int idStock) {
 		try {
-			sdao.supprimer(idStock);
+			stockDao.supprimer(idStock);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	public List<String> getCouleurDispo() throws ServiceStockException, SQLException{
+		List<String>couleurDispo = new ArrayList<>(); 
+		List<Stock> stockDispo = getStock("all","all",1);
+			for(Stock stock:stockDispo) {
+				if(!couleurDispo.contains(stock.getCouleur())) {
+					couleurDispo.add(stock.getCouleur());
+				}
+		}
+		return couleurDispo;
 	}
 		
 }

@@ -46,11 +46,17 @@ public class DetailsDAO {
         }
     }
 
-    public Optional<Details> trouverParId(int id) throws SQLException, DetailsException {
+    public Details trouverParId(int id) throws SQLException, DetailsException {
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM details_commande WHERE id_detail = ?")) {
             ps.setInt(1, id);
+            List<Details>list = new ArrayList<>();
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            	while(rs.next()) {
+            		list.add(map(rs));
+            		break;
+            	}
+            	Details d = list.getFirst();
+                return d;
             }
         }
     }

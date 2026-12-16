@@ -13,6 +13,7 @@ import model.User;
 import model.UserException;
 import service.ServiceComptable;
 import service.ServiceComptableException;
+import service.ServiceStock;
 import service.ServiceUtilisateur;
 
 import java.io.IOException;
@@ -27,6 +28,7 @@ public class CommandeServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private final ServiceComptable serviceComptable = new ServiceComptable();
 	private final ServiceUtilisateur userService = new ServiceUtilisateur();
+	private final ServiceStock serviceStock = new ServiceStock();
 	private Map<Integer, Map<String, String>> commandeAvecUser ;
 
     public CommandeServlet() {
@@ -74,7 +76,7 @@ public class CommandeServlet extends HttpServlet {
 				break;
 			}
 			case "list":
-		
+			
 			default:{
 				request.setAttribute("commandeAvecUser", commandeAvecUser);
 				request.getRequestDispatcher("/commande.jsp").forward(request,response);	
@@ -82,15 +84,13 @@ public class CommandeServlet extends HttpServlet {
 		}
 		
 	}
-
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 	}
 	public void setCommandeAvecUser() {
 		Map<Integer, Map<String, String>> commandeAvecUser = new HashMap<>();
 		try {
-			commandeAvecUser =serviceComptable.trouverTous();
+			commandeAvecUser = serviceComptable.trouverTous();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} catch (CommandeException e) {

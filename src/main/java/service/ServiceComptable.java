@@ -122,8 +122,11 @@ public class ServiceComptable{
 			e.printStackTrace();
 		}
 		
-		
 		return details;
+	}
+	public Details trouverDetail(int idDetail) throws SQLException, DetailsException {
+		Details detail = detDao.trouverParId(idDetail);
+		return detail;
 	}
 	
 }

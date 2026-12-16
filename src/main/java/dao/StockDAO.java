@@ -32,11 +32,12 @@ public class StockDAO {
         }
     }
 
-    public Optional<Stock> trouverParId(int id) throws SQLException {
+    public Stock trouverParId(int id) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM stock WHERE id_stock = ?")) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            	Stock stock = map(rs);
+                return stock;
             }
         }
     }
@@ -54,7 +55,7 @@ public class StockDAO {
         List<Stock> liste = new ArrayList<>();
         
         if(taille.equals("all") && couleur.equals("all") && nombre >=0) {
-        	trouverTous();
+        	liste = trouverTous();
         }
         else if (taille.equals("all")) {
         	String sql = "SELECT * FROM stock where couleur = ?";

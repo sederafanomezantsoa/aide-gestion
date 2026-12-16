@@ -58,7 +58,9 @@ public class CommandeDAO {
                 	String date = rs.getString("date");
                 	int total_avec_frais = rs.getInt("total_avec_frais");
                 	int idUser = rs.getInt("id_user");
-                	unCommande.add(new Commande(lieu,date,total_avec_frais,idUser));
+                	Commande c = new Commande(lieu,date,total_avec_frais,idUser);
+                	c.setIdCommande(rs.getInt("id_commande"));
+                	unCommande.add(c);
                 }
             }
         }
