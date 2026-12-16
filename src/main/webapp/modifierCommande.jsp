@@ -33,62 +33,8 @@
 			<button type="submit" name="action" value="modifierCommande">Modifier</button>
 	</form>
 		<h2>Modifier les details du commande</h2>
+		<p>etape=${etape} | actif=${idDetailsActif} | param.etape=${param.etape} | tailles=${tailles} | couleur=${couleurChoisie}</p>
 		<h3>Details actuel</h3>
-		<%-- <table>
-		<thead>
-			<tr>
-				<td>couleur</td>
-				<td>marque</td>
-				<td>taille</td>
-				<td>nombre</td>
-				<td>action</td>
-			</tr>
-		</thead>
-		<tbody>
-			<c:forEach var="detail" items="${details}">
-				<tr>
-					<td><c:out value="${detail.couleur}"></c:out></td>
-					<td><c:out value="${detail.marque}"></c:out></td>
-					<td><c:out value="${detail.taille}"></c:out></td>
-					<td><c:out value="${detail.nombre}"></c:out></td>
-					<td><a href="${pageContext.request.contextPath}/DetailsServlet?action=modificationActive&idDetails=${detail.idDetails}">modifier</a></td>
-				</tr>
-				
-				<c:if test="${etape >= 1}">
-					<tr>
-						<form action="DetailServlet" method="post">
-						    <input type="hidden"
-						           name="idDetails"
-						           value="${detail.idDetails}">
-						    <select name="couleur" required>
-						        <c:forEach var="c" items="${stockDispo.couleur}">
-						            <option value="${c}" >${c}</option>
-						        </c:forEach>
-						    </select>
-						    <button type="submit" name="action" value="modifierCouleur">Confirmer la couleur</button>
-						</form>	
-					</tr>
-				</c:if> 
-				<c:if test="${etape >= 2}">
-					<tr>
-					    <form action="DetailServlet" method="post">
-					
-					        <input type="hidden" name="action" value="taille">
-					        <input type="hidden" name="idDetails" value="${detail.idDetails}">
-					        <input type="hidden" name="couleur" value="${couleurChoisie}">
-					        <select name="taille" required>
-					            <c:forEach var="t" items="${tailles}">
-					                <option value="${t}">${t}</option>
-					            </c:forEach>
-					        </select>
-					
-					        <button type="submit">Confirmer la taille</button>
-					    </form>
-				    <tr>
-				</c:if>
-			</c:forEach>
-		</tbody>
-		</table> --%>
 		
 		<table>
 		    <thead>
@@ -119,33 +65,28 @@
 		
 		            <%-- Formulaire uniquement pour le détail sélectionné --%>
 		            <c:if test="${etape >= 1 and detail.idDetails == idDetailsActif}">
-		
 		                <tr>
 		                    <td colspan="5">
 		
-		                        <form action="${pageContext.request.contextPath}/DetailServlet"
+		                        <form action="${pageContext.request.contextPath}/DetailsServlet"
 		                              method="post">
 		
 		                            <input type="hidden"
 		                                   name="idDetails"
 		                                   value="${detail.idDetails}">
 		
-		                            <input type="hidden"
-		                                   name="action"
-		                                   value="modifierCouleur">
-		
 		                            <label>Nouvelle couleur :</label>
 		
-		                            <select name="couleur" required>
-		                                <c:forEach var="c" items="${stockDispo}">
-		                                    <option value="${c.couleur}"
-		                                        ${c.couleur == detail.couleur ? 'selected' : ''}>
-		                                        ${c.couleur}
+		                            <select name="nouveauCouleur" required>
+		                                <c:forEach var="c" items="${couleurDispo}">
+		                                    <option value="${c}"
+		                                        ${c == detail.couleur ? 'selected' : ''}>
+		                                        ${c}
 		                                    </option>
 		                                </c:forEach>
 		                            </select>
 		
-		                            <button type="submit">
+		                            <button type="submit" name="action" value="modifierCouleur">
 		                                Confirmer la couleur
 		                            </button>
 		
@@ -164,7 +105,6 @@
 		
 		                        <form action="${pageContext.request.contextPath}/DetailServlet"
 		                              method="post">
-		
 		                            <input type="hidden" name="action" value="taille">
 		                            <input type="hidden" name="idDetails"
 		                                   value="${detail.idDetails}">

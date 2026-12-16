@@ -3,12 +3,15 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import dao.MarqueDAO;
 import dao.StockDAO;
+import model.Marque;
 import model.Stock;
 
 public class ServiceStock{
 	private List<Stock> stock = new  ArrayList<>();
 	private StockDAO stockDao = new StockDAO();
+	private MarqueDAO marqueDao = new MarqueDAO();
 	public ServiceStock(){}
 	public List<Stock> getStock(String couleur,String taille,int nombre) throws ServiceStockException, SQLException{
 		if(couleur==null || couleur.isEmpty() || taille.isEmpty()){
@@ -16,7 +19,6 @@ public class ServiceStock{
 		}
 		else {
 				stock = stockDao.trouverTous(taille, couleur, nombre);
-				System.out.println(stock.size()+" izy ato @ service");
 		}
 		return stock;
 	}
@@ -58,6 +60,15 @@ public class ServiceStock{
 				}
 		}
 		return couleurDispo;
+	}
+	public List<Marque> getMarquesDispo(){
+		List<Marque>marqueDispo = new ArrayList<>();
+		try {
+			marqueDispo = marqueDao.trouverTous();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return marqueDispo;
 	}
 		
 }

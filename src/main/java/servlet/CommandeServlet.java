@@ -45,6 +45,7 @@ public class CommandeServlet extends HttpServlet {
 		switch(action){
 			case "modifier":{
 				int idCommande =Integer.parseInt(request.getParameter("idCommande"));
+				String etape = request.getParameter("etape");
 				Map<String, String> commande = commandeAvecUser.get(idCommande);
 				int idUser = Integer.parseInt(commande.get("idUser"));
 				try {

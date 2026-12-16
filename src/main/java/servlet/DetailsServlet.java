@@ -35,26 +35,7 @@ public class DetailsServlet extends HttpServlet {
 		}
 		switch (action) {
 			case "list":
-			case "modifierCouleur" :{
-				String idDetailsStr = request.getParameter("idDetails");
-				if(idDetailsStr==null) {
-					request.getRequestDispatcher("/CommandeServlet");
-				}
-				
-				try {
-					Details details = serviceComptable.trouverDetail(Integer.parseInt(idDetailsStr));
-					List<Stock> stockDispo = serviceStock.getStock(details.getCouleur(),"all", 1);
-					request.setAttribute("stockDispo", stockDispo);
-					request.setAttribute("etape",2);
-					request.getRequestDispatcher("/CommandeServlet?action=modifier&idCommande"+details.getIdCommande()).forward(request, response);
-					
-				} catch (ServiceStockException | SQLException e) {
-					e.printStackTrace();
-				} catch (NumberFormatException | DetailsException e) {
-					e.printStackTrace();
-				}
-				break;
-			}
+			
 			case "modificationActive":{
 				String idDetailsStr= request.getParameter("idDetails");
 				if(idDetailsStr==null) {
@@ -78,7 +59,43 @@ public class DetailsServlet extends HttpServlet {
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		doGet(request, response);
+		String action = request.getParameter("action");
+		if(action==null) {
+			action = "rien";
+		}
+		switch (action){
+			case "rien":
+			case "modifierCouleur" :{
+				String idDetailsStr = request.getParameter("idDetails");
+				String couleur = request.getParameter("nouveauCouleur");
+				if(idDetailsStr==null||couleur==null) {
+					response.sendRedirect(request.getContextPath() + "/CommandeServlet");
+	                return;
+				}
+				try {
+					Details detail = serviceComptable.trouverDetail(Integer.parseInt(idDetailsStr));
+
+					response.sendRedirect(request.getContextPath()
+					    + "/CommandeServlet?action=modifier"
+					    + "&idCommande=" + detail.getIdCommande()
+					    + "&idDetails=" + idDetailsStr
+					    + "&etape=2"
+					    + "&couleur=" + couleur);
+					return;
+					
+				} catch (SQLException e) {
+					e.printStackTrace();
+				} catch (NumberFormatException e) {
+					e.printStackTrace();
+				} catch (DetailsException e) {
+					e.printStackTrace();
+				}
+				break;
+			}
+			default:{
+				
+			}
+		}
 	}
 
 }
