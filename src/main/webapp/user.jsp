@@ -16,12 +16,13 @@
 <title>Utilisateurs</title>
 </head>
 <body>
-	<h2>Faire une recherche des utilisateurs</h2>
+	<h2 id="rechercher">Faire une recherche des utilisateurs</h2>
 	<form action="${pageContext.request.contextPath}/UserServlet" method="post">
 		<label for="motRecherche">Rechercher un mot qui peut etre dans son nom,email SANS ESPACE</label><br>
 	 	<input type="text" name="motRecherche" required placeholder="rakoto" autofocus>
 	 	<button type="submit" name="action" value="rechercher" >Rechercher</button>
  	</form>
+ 	<p>size trouvée : <c:out value=""></c:out></p>
  	<c:if test="${usersTrouver.size() > 0}">
  		<h3>Voici le(s) utilisateur(s) toruvé(s)</h3>
 	 	<table>
@@ -31,6 +32,7 @@
 					<td>Status</td>
 					<td>Nombre des commandes</td>
 					<td>Actions</td>
+					<td>Selection</td>
 				</tr>
 			</thead>
 			<tbody>
@@ -40,6 +42,7 @@
 					<td><c:out value="${u.getStatus()}"></c:out></td>
 					<td><c:out value="${u.getRole()}"></c:out></td>
 					<td><a href="${pageContext.request.contextPath}/UserServlet?action=modifier&id=${u.idUser}">🖊️</a></td>
+					<td><a href="${pageContext.request.contextPath}/CommandeServlet?action=selectionner&id=${u.idUser}"> ✅ </a></td>
 				</tr>
 			</c:forEach>
 			</tbody>
@@ -49,7 +52,8 @@
  	<c:if test="${usersTrouver.size() == 0}">
  	<p>Aucun utilisateur trouvé</p>
  	</c:if>
- 
+ 	<br>
+ 	<br>
 	<h2>Liste des utilisateurs</h2>
 	<table>
 		<thead>
@@ -58,6 +62,7 @@
 				<td>Status</td>
 				<td>Nombre des commandes</td>
 				<td>Actions</td>
+				<td>Selections</td>
 			</tr>
 		</thead>
 		<tbody>
@@ -68,11 +73,12 @@
 				<td><c:out value="${u.key.getRole()}"></c:out></td>
 				<td><c:out value="${u.value}"></c:out></td>
 				<td><a href="${pageContext.request.contextPath}/UserServlet?action=modifier&id=${u.key.idUser}">🖊️</a></td>
+				<td><a href="${pageContext.request.contextPath}/CommandeServlet?action=selectionner&id=${u.key.idUser}">✅</a></td>
 			</tr>
 		</c:forEach>
 		</tbody>
 	</table>
-		<h1>Ajouter un utilisateur</h1>
+		<h1 id="ajouterUser">Ajouter un utilisateur</h1>
 		<form action="${pageContext.request.contextPath}/UserServlet" method="post">
 			<label for="nom">Entrer son nom : </label>
 			<input type="text"  required name="nom">

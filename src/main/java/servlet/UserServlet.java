@@ -28,24 +28,54 @@ public class UserServlet extends HttpServlet {
     @Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     	String action = request.getParameter("action");
+    	if(action==null) {
+    		action="rien";
+    	}
 		try {
 			switch (action) {
-				case "modifier":
-					int id = Integer.parseInt(request.getParameter("id"));
-                    User u = userService.trouverParId(id);
-                    if (u == null) {
-                        response.sendRedirect(request.getContextPath() + "/UserServlet");
-                        return;
-                    }
-                    request.setAttribute("user", u);
-                    request.getRequestDispatcher("/modifierUser.jsp").forward(request, response);
-                    break;
+			
+				case "modifier":{
+					if(request.getParameter("id") != null) {
+						int id = Integer.parseInt(request.getParameter("id"));
+	                    User u = userService.trouverParId(id);
+	                    if (u == null) {
+	                        response.sendRedirect(request.getContextPath() + "/UserServlet");
+	                        return;
+	                    }
+	                    request.setAttribute("user", u);
+	                    request.getRequestDispatcher("/modifierUser.jsp").forward(request, response);
+	                    break;
 //				case "list":
 //                	Map<User,Integer> usersAvecNbCommande = userService.trouverTousAvecNombreCommande();
 //                	request.setAttribute("usersAvecNbCommande", usersAvecNbCommande);
 //                    request.getRequestDispatcher("/user.jsp").forward(request, response);
 //                    break;
-				
+					}
+				}
+				 case "rechercher":{
+			        	try {
+			        		
+			    			String mot = request.getParameter("motRecherche");
+			    			if((mot != null )&& !mot.isBlank()){
+				    			List<User> users = userService.findUser(mot);
+				    			request.setAttribute("usersTrouver", users);
+				    			request.getRequestDispatcher("/user.jsp").forward(request, response);
+			    			}
+			    			else {
+			    				response.sendRedirect(request.getContextPath() + "/UserServlet");
+			    			}
+			    			
+			    		} catch (UserException e) {			
+			    			e.printStackTrace();
+						} catch (ClassNotFoundException e) {
+							e.printStackTrace();
+						} catch (SQLException e) {
+						
+							e.printStackTrace();
+						}
+			        	break;
+				 }
+				case "rien":
                 default:
                 	Map<User,Integer> usersAvecNbCommande = userService.trouverTousAvecNombreCommande();
                 	request.setAttribute("usersAvecNbCommande", usersAvecNbCommande);
@@ -108,31 +138,18 @@ public class UserServlet extends HttpServlet {
 					e.printStackTrace();
 				}
 	        	break;
-	        }
+	        	       
+			}
 	        case "rechercher":{
-	        	try {
-	        		
 	    			String mot = request.getParameter("motRecherche");
-	    			if(mot != null && !mot.isBlank()){
-		    			List<User> users = userService.findUser(mot);
-		    			System.out.println(users.size());
-		    			request.setAttribute("usersTrouver", users);
-		    			response.sendRedirect(request.getContextPath() + "/UserServlet");
+	    			if((mot != null) && !mot.isBlank()){
+		    			response.sendRedirect(request.getContextPath()+"/UserServlet?action=rechercher&motRecherche="+mot);
 	    			}
 	    			else {
 	    				response.sendRedirect(request.getContextPath() + "/UserServlet");
 	    			}
-	    			
-	    		} catch (UserException e) {			
-	    			e.printStackTrace();
-				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
-				} catch (SQLException e) {
-				
-					e.printStackTrace();
-				}
 	        	break;
-			}
+	        }
 	        case "ajouter":{
 	        	try {
 	        		
@@ -170,17 +187,23 @@ public class UserServlet extends HttpServlet {
 	            break;
 	        }
 	        default:{
-	        	int idUser = Integer.parseInt(request.getParameter("idUser"));
-	            try {
-	    			User u = userService.trouverParId(idUser);
-	    			String newRole = request.getParameter("role");
-	    			String activeOrInactive = request.getParameter("status");
-	    			u.setRole(newRole);
-	    			u.setStatus(activeOrInactive);
-	    			response.sendRedirect(request.getContextPath() + "/UserServlet");
-	    		} catch (SQLException | UserException e) {			
-	    			e.printStackTrace();
-	    		}
+	        	int idUser=0;
+	        	if(request.getParameter("idUser") != null) {
+		        	idUser = Integer.parseInt(request.getParameter("idUser"));
+		            try {
+		    			User u = userService.trouverParId(idUser);
+		    			String newRole = request.getParameter("role");
+		    			String activeOrInactive = request.getParameter("status");
+		    			u.setRole(newRole);
+		    			u.setStatus(activeOrInactive);
+		    			response.sendRedirect(request.getContextPath() + "/UserServlet");
+		    		} catch (SQLException | UserException e) {			
+		    			e.printStackTrace();
+		    		}
+	        	}else {
+	        		response.sendRedirect(request.getContextPath() + "/UserServlet");
+	        	}
+	            
 	        }
     	}
     }

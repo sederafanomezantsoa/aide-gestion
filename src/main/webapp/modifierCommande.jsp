@@ -48,8 +48,6 @@
 		
 		    <tbody>
 		        <c:forEach var="detail" items="${details}">
-		
-		<p>etape=${etape} | actif=${idDetailsActif} | param.etape=${param.etape} | tailles=${idDetailsActif} | couleur=${couleurChoisie}</p>
 		            <tr>
 		                <td>${detail.couleur}</td>
 		                <td>${detail.marque}</td>

@@ -49,7 +49,6 @@ public class CommandeServlet extends HttpServlet {
 		switch(action){
 			case "modifier":{
 				List<String>tailleDispoPourCeCouleur = new ArrayList<>();
-				HttpSession session = request.getSession();
 				int idCommande =Integer.parseInt(request.getParameter("idCommande"));
 				String etapeStr = request.getParameter("etape");
 				int etape;
@@ -65,13 +64,21 @@ public class CommandeServlet extends HttpServlet {
 					User user = userService.trouverParId(idUser);
 					List<Details> details = serviceComptable.trouverDetaisDuCommande(idCommande);
 					int idDetailsActif=0;
+					List<Stock>stockDispo=null;
+					Details detail=null;
 					if(request.getParameter("idDetailsActif") != null) {
 						idDetailsActif =  Integer.parseInt(request.getParameter("idDetailsActif"));
+						detail = serviceComptable.trouverDetail(idDetailsActif);
+						tailleDispoPourCeCouleur = serviceStock.getTailleDispoPourCouleur(detail.getCouleur());
+						stockDispo = serviceStock.getStock(detail.getCouleur(),detail.getTaille(), 1);
+						request.setAttribute("stockDispo", stockDispo.getFirst().getNombre());
+						
 					}
-					Details detail = serviceComptable.trouverDetail(idDetailsActif);
-					tailleDispoPourCeCouleur = serviceStock.getTailleDispoPourCouleur(detail.getCouleur());
+					
+				
+					
 					List<Marque> marqueDispo = serviceStock.getMarquesDispo();
-					List<Stock>stockDispo = serviceStock.getStock(detail.getCouleur(),detail.getTaille(), 1);
+					
 					request.setAttribute("tailleDispoPourCeCouleur", tailleDispoPourCeCouleur);
 					request.setAttribute("etape",etape);
 					request.setAttribute("user", user);
@@ -79,7 +86,7 @@ public class CommandeServlet extends HttpServlet {
 					request.setAttribute("details", details);
 					request.setAttribute("idDetailsActif", idDetailsActif);
 					request.setAttribute("marqueDispo",marqueDispo);
-					request.setAttribute("stockDispo", stockDispo.getFirst().getNombre());
+					
 					request.getRequestDispatcher("/modifierCommande.jsp").forward(request, response);
 				} catch (ServiceComptableException e) {
 					e.printStackTrace();
@@ -92,7 +99,6 @@ public class CommandeServlet extends HttpServlet {
 				} catch (DetailsException e) {
 					e.printStackTrace();
 				} catch (ServiceStockException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 				break;
@@ -104,17 +110,45 @@ public class CommandeServlet extends HttpServlet {
 				request.getRequestDispatcher("/details.jsp").forward(request, response);
 				break;
 			}
+			case "selectionner":{
+				int idClient = 0;
+				if(request.getParameter("id") != null) {
+					idClient=Integer.parseInt(request.getParameter("id")); 
+					try {
+						User u = userService.trouverParId(idClient);
+						request.setAttribute("userICommande", u);
+						request.setAttribute("userSelectione", "ok");
+						request.getRequestDispatcher("/commande.jsp").forward(request, response);
+					} catch (SQLException | UserException e) {
+						e.printStackTrace();
+					}
+				}
+				break;
+			}
 			case "list":
 			
 			default:{
+				request.setAttribute("nombreDetails", 1);
 				request.setAttribute("commandeAvecUser", commandeAvecUser);
 				request.getRequestDispatcher("/commande.jsp").forward(request,response);	
 			}
 		}
 		
+		
 	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String action = request.getParameter("action");
+		if(action == null) {
+			action="rien";
+		}
+		switch (action) {
+		case "rien":
+		case "ajouterCommande":{
+			
+		}
 		
+		default:
+		}
 	}
 	public void setCommandeAvecUser() {
 		Map<Integer, Map<String, String>> commandeAvecUser = new HashMap<>();
