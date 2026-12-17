@@ -72,16 +72,19 @@ public class DetailsDAO {
         return liste;
     }
 
-    public boolean modifier(Details d) throws SQLException {
+    public int modifier(Details d) throws SQLException {
         String sql = "UPDATE details_commande SET couleur = ?, taille = ?, nombre = ?, marque = ?, "
-                   + "id_commande = ?, id_stock = ?, prix_unitaire = ? WHERE id_detail = ?";
+                   + "id_commande = ?, prix_unitaire = ? WHERE id_detail = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, d.getCouleur());
             ps.setString(2, d.getTaille());
             ps.setInt(3, d.getNombre());
             ps.setString(4, d.getMarque());
             ps.setInt(5, d.getIdCommande());
-            return ps.executeUpdate() > 0;
+            ps.setInt(6,d.getPrixUnitaire());
+            ps.setInt(7, d.getIdDetails());
+            ps.executeUpdate();
+            return 1;
         }
     }
 

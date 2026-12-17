@@ -128,5 +128,12 @@ public class ServiceComptable{
 		Details detail = detDao.trouverParId(idDetail);
 		return detail;
 	}
+	public void modifierDetail(Details detail){
+		try {
+			detDao.modifier(detail);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
 	
 }

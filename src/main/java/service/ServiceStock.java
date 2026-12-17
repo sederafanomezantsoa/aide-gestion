@@ -70,5 +70,17 @@ public class ServiceStock{
 		}
 		return marqueDispo;
 	}
+	public List<String> getTailleDispoPourCouleur(String couleur) throws SQLException{
+		List<String>tailleDispoPourCeCouleur = new ArrayList<>();
+		List<Stock> stockDispo = stockDao.trouverTous("all",couleur,1);
+		
+		for(Stock stock:stockDispo) {
+			if(!tailleDispoPourCeCouleur.contains(stock.getTaille())) {
+				tailleDispoPourCeCouleur.add(stock.getTaille());
+			}
+		}
+
+		return tailleDispoPourCeCouleur;
+	}
 		
 }

@@ -33,7 +33,6 @@
 			<button type="submit" name="action" value="modifierCommande">Modifier</button>
 	</form>
 		<h2>Modifier les details du commande</h2>
-		<p>etape=${etape} | actif=${idDetailsActif} | param.etape=${param.etape} | tailles=${tailles} | couleur=${couleurChoisie}</p>
 		<h3>Details actuel</h3>
 		
 		<table>
@@ -50,7 +49,7 @@
 		    <tbody>
 		        <c:forEach var="detail" items="${details}">
 		
-		            <%-- Affichage des détails actuels --%>
+		<p>etape=${etape} | actif=${idDetailsActif} | param.etape=${param.etape} | tailles=${idDetailsActif} | couleur=${couleurChoisie}</p>
 		            <tr>
 		                <td>${detail.couleur}</td>
 		                <td>${detail.marque}</td>
@@ -63,8 +62,7 @@
 		                </td>
 		            </tr>
 		
-		            <%-- Formulaire uniquement pour le détail sélectionné --%>
-		            <c:if test="${etape >= 1 and detail.idDetails == idDetailsActif}">
+		            <c:if test="${etape == 1 and detail.idDetails == idDetailsActif}">
 		                <tr>
 		                    <td colspan="5">
 		
@@ -97,29 +95,22 @@
 		
 		            </c:if>
 		
-		            <%-- Étape 2 : tailles disponibles --%>
-		            <c:if test="${etape >= 2 and detail.idDetails == idDetailsActif}">
-		
+		            <c:if test="${etape == 2 and detail.idDetails == idDetailsActif}">
 		                <tr>
 		                    <td colspan="5">
-		
-		                        <form action="${pageContext.request.contextPath}/DetailServlet"
+								<p> couleur actuel confirmé : ${detail.couleur}</p>
+		                        <form action="${pageContext.request.contextPath}/DetailsServlet"
 		                              method="post">
-		                            <input type="hidden" name="action" value="taille">
-		                            <input type="hidden" name="idDetails"
+		                            <input type="hidden" name="idDetailsActif"
 		                                   value="${detail.idDetails}">
-		                            <input type="hidden" name="couleur"
-		                                   value="${couleurChoisie}">
-		
-		                            <label>Nouvelle taille :</label>
-		
-		                            <select name="taille" required>
-		                                <c:forEach var="t" items="${tailles}">
+		                            <label>Nouvelle taille :</label>		
+		                            <select name="nouveauTaille" required>
+		                                <c:forEach var="t" items="${tailleDispoPourCeCouleur}">
 		                                    <option value="${t}">${t}</option>
 		                                </c:forEach>
 		                            </select>
 		
-		                            <button type="submit">
+		                            <button type="submit" value="modifierTaille" name="action">
 		                                Confirmer la taille
 		                            </button>
 		
@@ -129,40 +120,58 @@
 		                </tr>
 		
 		            </c:if>
+		            <c:if test="${etape == 3 and detail.idDetails == idDetailsActif}">
+		                <tr>
+		                    <td colspan="5">
+								<p> couleur actuel confirmé : ${detail.couleur}</p>
+								<p> taille actuelle confirmée : ${detail.taille}</p>
+		                        <form action="${pageContext.request.contextPath}/DetailsServlet"
+		                              method="post">
+		                            <input type="hidden" name="idDetailsActif"
+		                                   value="${detail.idDetails}">
+		                            <label>Nouveau marque :</label>		
+		                            <select name="nouveauMarque" required>
+		                                <c:forEach var="m" items="${marqueDispo}">
+		                                    <option value="${m.marque}">${m.marque}</option>
+		                                </c:forEach>
+		                            </select>
+		
+		                            <button type="submit" value="modifierMarque" name="action">
+		                                Confirmer le marque
+		                            </button>
+		
+		                        </form>
+
+		                    </td>
+		                </tr>
+		            </c:if>
+					<c:if test="${etape == 4 and detail.idDetails == idDetailsActif}">
+		                <tr>
+		                    <td colspan="5">
+								<p> couleur actuel confirmé : ${detail.couleur}</p>
+								<p> taille actuelle confirmée : ${detail.taille}</p>
+								<p> marque actuelle confirmée : ${detail.marque}</p>
+								<h3>nombre du stock disponnible pour ce detail : ${stockDispo}</h3>
+		                        <form action="${pageContext.request.contextPath}/DetailsServlet"
+		                              method="post">
+		                            <input type="hidden" name="idDetailsActif"
+		                                   value="${detail.idDetails}">
+		                            <label>ajouter le nombre pour ce detail confirmé :  </label>		
+		                            <input type="number" value="1" name ="nombre" required min="0" max="${stockDispo}" step="1">
+		
+		                            <button type="submit" value="modifierNombre" name="action">
+		                                Confirmer le nombre
+		                            </button>
+		                        </form>
+		                    </td>
+		                </tr>
+		            </c:if>
 		
 		        </c:forEach>
 		    </tbody>
 		</table>
 				
-<!-- 				<form action="DetailCommandeServlet" method="post"> -->
-<!-- 				    <input type="hidden" name="action" value="couleur"> -->
-<!-- 				    <input type="hidden" -->
-<!-- 				           name="idDetails" -->
-<%-- 				           value="${detail.idDetails}"> --%>
-<!-- 				    <select name="couleur" required> -->
-<%-- 				        <c:forEach var="c" items="${stock.couleur}"> --%>
-<%-- 				            <option value="${c}">${c}</option> --%>
-<%-- 				        </c:forEach> --%>
-<!-- 				    </select> -->
-<!-- 				    <button type="submit">Confirmer la couleur</button> -->
-<!-- 				</form> -->
-<%-- 				<c:if test="${etape >= 2}"> --%>
-<!-- 			    <form action="DetailCommandeServlet" method="post"> -->
-			
-<!-- 			        <input type="hidden" name="action" value="taille"> -->
-<%-- 			        <input type="hidden" name="idDetails" value="${detail.idDetails}"> --%>
-<%-- 			        <input type="hidden" name="couleur" value="${couleurChoisie}"> --%>
-<!-- 			        <select name="taille" required> -->
-<%-- 			            <c:forEach var="t" items="${tailles}"> --%>
-<%-- 			                <option value="${t}">${t}</option> --%>
-<%-- 			            </c:forEach> --%>
-<!-- 			        </select> -->
-			
-<!-- 			        <button type="submit">Confirmer la taille</button> -->
-<!-- 			    </form> -->
-			
-<%-- 			</c:if> --%>
-				
+
 		
 	
 </body>

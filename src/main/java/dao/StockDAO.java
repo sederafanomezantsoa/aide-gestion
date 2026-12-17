@@ -70,7 +70,10 @@ public class StockDAO {
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
             	ps.setString(1,taille);
             	ResultSet rs = ps.executeQuery();
-                while (rs.next()) liste.add(map(rs));
+            	
+                while (rs.next()) {
+                	liste.add(map(rs)) ;
+                }
             }
         }
         else if (nombre>=0) {
@@ -82,7 +85,6 @@ public class StockDAO {
             	ps.setString(3, taille);
             	ResultSet rs = ps.executeQuery();
                 while (rs.next()) liste.add(map(rs));
-                System.out.println("on est là");
             }
         }
         else {

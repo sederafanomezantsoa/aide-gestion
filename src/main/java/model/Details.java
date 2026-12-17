@@ -7,6 +7,7 @@ public class Details{
 	private String marque;
 	private int idCommande;
 	private int idDetails;
+	private int prixUnitaire;
 	
 	public Details(String couleur,String taille,int nombre,String marque,int idCommande) throws DetailsException {
 		if(couleur.isEmpty() || taille.isEmpty() || nombre <=0 || marque.isEmpty()) {
@@ -59,6 +60,14 @@ public class Details{
 			throw new DetailsException("ERREUR !!! insert id details fail");
 		}
 		
+	}
+	public void setPrixUnitaire(int prix) {
+		if(prix>0) {
+			this.prixUnitaire=prix;
+		}
+	}
+	public int getPrixUnitaire(){
+		return this.prixUnitaire;
 	}
 	
 	public int getIdDetails() {
