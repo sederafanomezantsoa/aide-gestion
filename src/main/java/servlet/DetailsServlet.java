@@ -16,7 +16,9 @@ import service.ServiceUtilisateur;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet("/DetailsServlet")
 public class DetailsServlet extends HttpServlet {
@@ -42,7 +44,7 @@ public class DetailsServlet extends HttpServlet {
 				if(idDetailsStr==null) {
 					idDetailsStr = request.getParameter("idDetailsStr");
 					if(idDetailsStr==null) {
-					request.getRequestDispatcher("/CommandeServlet");
+						break;
 					}
 				}
 				try {
@@ -158,6 +160,24 @@ public class DetailsServlet extends HttpServlet {
 					}
 					
 				}
+				break;
+			}
+			case "plusDetails":{
+				String couleur = request.getParameter("couleur");
+				String taille = request.getParameter("taille");
+				String marque = request.getParameter("marque");
+				String nombre = request.getParameter("nombre");
+				if((couleur != null)&&(taille != null)&&(marque != null)&&(nombre != null)) {
+
+					response.sendRedirect(request.getContextPath()
+							+"/CommandeServlet?action=plusDetails"
+							+"&couleur="+couleur
+							+"&taille="+taille
+							+"&marque="+marque
+							+"&nombre="+nombre
+							);
+				}
+				break;
 			}
 			default:{
 				

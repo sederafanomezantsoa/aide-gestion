@@ -116,6 +116,7 @@ public class CommandeServlet extends HttpServlet {
 					idClient=Integer.parseInt(request.getParameter("id")); 
 					try {
 						User u = userService.trouverParId(idClient);
+						request.setAttribute("etape", 2);						
 						request.setAttribute("userICommande", u);
 						request.setAttribute("userSelectione", "ok");
 						request.getRequestDispatcher("/commande.jsp").forward(request, response);
@@ -124,6 +125,40 @@ public class CommandeServlet extends HttpServlet {
 					}
 				}
 				break;
+			}
+			case "plusDetails": {
+			    HttpSession session = request.getSession();
+			    @SuppressWarnings("unchecked")
+				Map<Integer, List<String>> details = 
+			        (Map<Integer, List<String>>) session.getAttribute("details");
+			    if (details == null) {
+			        details = new HashMap<>();
+			        session.setAttribute("details", details);
+			    }
+
+			    String couleur = request.getParameter("couleur");
+			    String taille  = request.getParameter("taille");
+			    String marque  = request.getParameter("marque");
+			    String nombre  = request.getParameter("nombre");
+
+			    if (couleur != null && taille != null && marque != null && nombre != null
+			            && !couleur.isBlank() && !taille.isBlank() 
+			            && !marque.isBlank() && !nombre.isBlank()) {
+
+			        int numero = details.size() + 1;
+
+			        List<String> detail = new ArrayList<>();
+			        detail.add(couleur);
+			        detail.add(taille);
+			        detail.add(marque);
+			        detail.add(nombre);
+
+			        details.put(numero, detail);
+			        session.setAttribute("details", details);
+			    }
+
+			    request.getRequestDispatcher("/commande.jsp").forward(request, response);
+			    break;
 			}
 			case "list":
 			
