@@ -33,7 +33,10 @@ public class ServiceComptable{
 				}
 				for(Stock s:stock) {
 					if(s.getNombre()>0) {
-						s.setNombre((s.getNombre()-1));
+						try {
+						    s.setNombre(s.getNombre() - d.getNombre());
+						} catch (StockException ignored) {
+						}
 						sStock.updateStock(s);
 						detDao.ajouter(d);
 						detailsAjouter = true;

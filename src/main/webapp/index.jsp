@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,6 +13,7 @@
 </head>
 <body>
     <header id="index-header"></header>
+    
     <main id="index-main">
         <section id="index-accueil">
             <div class="container" id="container-presentation">
@@ -56,5 +59,9 @@
     
     <footer id="index-footer"></footer>
     <script src="js/script.js"></script>
+    <script>
+		window.CTX = '${pageContext.request.contextPath}';
+	</script>
+<script src="js/header.js"></script>
 </body>
 </html> 

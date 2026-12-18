@@ -29,16 +29,15 @@ public class DetailsDAO {
     
 
     public int ajouter(Details d) throws SQLException {
-        String sql = "INSERT INTO details_commande (couleur, taille, nombre, marque, id_commande, id_stock, prix_unitaire) "
-                   + "VALUES (?, ?, ?, ?, ?,?,?)";
+        String sql = "INSERT INTO details_commande (couleur, taille, nombre, marque, id_commande, prix_unitaire) "
+                   + "VALUES (?, ?, ?, ?, ?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, d.getCouleur());
             ps.setString(2, d.getTaille());
             ps.setInt(3, d.getNombre());
             ps.setString(4, d.getMarque());
             ps.setInt(5, d.getIdCommande());
-            ps.setInt(6,1);
-            ps.setInt(7,2000);
+            ps.setInt(6,2000);
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 return keys.next() ? keys.getInt(1) : -1;
