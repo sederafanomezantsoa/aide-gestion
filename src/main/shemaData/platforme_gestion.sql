@@ -32,7 +32,7 @@ CREATE TABLE `commande` (
   PRIMARY KEY (`id_commande`),
   KEY `relationUserCommande` (`id_user`),
   CONSTRAINT `relationUserCommande` FOREIGN KEY (`id_user`) REFERENCES `user` (`id_user`)
-) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `commande` (
 
 LOCK TABLES `commande` WRITE;
 /*!40000 ALTER TABLE `commande` DISABLE KEYS */;
-INSERT INTO `commande` VALUES (2,'RABAT','2024-01-11 14:15:00','Ok',48000,2),(3,'FES  ','2024-01-12 09:00:00','annulé',22000,3),(4,'PARIS','2024-01-15 16:45:00','Ok',23500,4),(5,'LYON ','2024-01-16 11:20:00','attente',44000,5),(6,'TANG ','2024-01-18 13:10:00','Ok',27000,6),(7,'AGAD ','2024-01-20 17:30:00','Ok',64500,7),(8,'CASA ','2024-01-22 10:00:00','Ok',25000,8),(9,'RABAT','2024-01-25 15:00:00','attente',40000,9),(10,'FES  ','2024-01-28 12:00:00','Ok',26000,10),(11,'PARIS','2024-02-01 09:30:00','Ok',23500,11),(12,'LYON ','2024-02-03 14:00:00','annulé',22000,12),(13,'TANG ','2024-02-05 11:15:00','Ok',49000,13),(14,'AGAD ','2024-02-08 16:20:00','Ok',23000,14),(15,'CASA ','2024-02-10 10:45:00','attente',22000,15),(19,'LYON ','2024-02-20 14:45:00','annulé',22000,4),(20,'TANG ','2024-02-22 11:30:00','Ok',43000,5),(23,'RABAT','2024-03-01 13:00:00','Ok',43500,8),(24,'FES  ','2024-03-05 15:30:00','Ok',49000,9),(25,'PARIS','2024-03-08 09:45:00','Ok',70500,10),(26,'LYON ','2024-03-10 14:20:00','annulé',20000,11),(27,'TANG ','2024-03-12 11:00:00','Ok',25000,12),(28,'AGAD ','2024-03-15 16:30:00','Ok',26000,13),(29,'CASA ','2024-03-18 10:00:00','attente',40000,14),(30,'RABAT','2024-03-20 13:15:00','Ok',25500,15);
+INSERT INTO `commande` VALUES (2,'TAMAGA','2024-01-11 14:15:00','attente',48000,2),(3,'FES  ','2024-01-12 09:00:00','Ok',22000,3),(4,'PARIS','2024-01-15 16:45:00','Ok',23500,4),(5,'LYON ','2024-01-16 11:20:00','attente',44000,5),(6,'TANG ','2024-01-18 13:10:00','Ok',27000,6),(7,'AGAD ','2024-01-20 17:30:00','Ok',64500,7),(8,'CASA ','2024-01-22 10:00:00','Ok',25000,8),(9,'RABAT','2024-01-25 15:00:00','attente',40000,9),(10,'FES  ','2024-01-28 12:00:00','Ok',26000,10),(11,'PARIS','2024-02-01 09:30:00','Ok',23500,11),(12,'LYON ','2024-02-03 14:00:00','annulé',22000,12),(13,'TANG ','2024-02-05 11:15:00','Ok',49000,13),(14,'AGAD ','2024-02-08 16:20:00','Ok',23000,14),(15,'CASA ','2024-02-10 10:45:00','attente',22000,15),(19,'LYON ','2024-02-20 14:45:00','annulé',22000,4),(20,'TANG ','2024-02-22 11:30:00','Ok',43000,5),(23,'RABAT','2024-03-01 13:00:00','Ok',43500,8),(24,'FES  ','2024-03-05 15:30:00','Ok',49000,9),(25,'PARIS','2024-03-08 09:45:00','Ok',70500,10),(26,'LYON ','2024-03-10 14:20:00','annulé',20000,11),(27,'TANG ','2024-03-12 11:00:00','Ok',25000,12),(28,'AGAD ','2024-03-15 16:30:00','Ok',26000,13),(29,'CASA ','2024-03-18 10:00:00','attente',40000,14),(30,'RABAT','2024-03-20 13:15:00','Ok',25500,15);
 /*!40000 ALTER TABLE `commande` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -72,7 +72,7 @@ CREATE TABLE `details_commande` (
 
 LOCK TABLES `details_commande` WRITE;
 /*!40000 ALTER TABLE `details_commande` DISABLE KEYS */;
-INSERT INTO `details_commande` VALUES (2,'blanc','L',2,'adidas',2,NULL),(4,'bleu','M',1,'puma',3,NULL),(5,'noir','L',2,'converse',3,NULL),(7,'vert','M',3,'nike',7,NULL),(8,'noir','L',1,'puma',8,NULL),(9,'rouge','M',2,'converse',3,NULL),(10,'bleu','XL',1,'adidas',10,NULL),(11,'blanc','M',1,'nike',11,NULL),(12,'noir','L',1,'puma',12,NULL),(13,'rouge','XL',2,'converse',13,NULL),(14,'vert','M',1,'adidas',14,NULL),(15,'bleu','L',1,'nike',15,NULL),(17,'noir','M',1,'converse',12,NULL),(18,'rouge','L',1,'adidas',12,NULL),(19,'vert','XL',1,'nike',12,NULL),(20,'bleu','M',2,'puma',20,NULL),(21,'rouge','L',1,'converse',6,0),(22,'blanc','XL',1,'nike',6,0),(23,'rouge','M',2,'nike',10,NULL),(24,'vert','L',2,'puma',24,NULL),(25,'blanc','XL',3,'converse',25,0),(26,'blanc','M',1,'adidas',26,NULL),(27,'noir','L',1,'nike',27,NULL),(28,'rouge','XL',1,'puma',28,NULL),(29,'noir','M',2,'converse',29,0),(30,'bleu','L',1,'adidas',30,NULL);
+INSERT INTO `details_commande` VALUES (2,'blanc','L',2,'adidas',2,NULL),(4,'bleu','M',1,'puma',3,NULL),(5,'noir','L',2,'converse',3,NULL),(7,'vert','M',3,'nike',7,NULL),(8,'noir','L',1,'puma',8,NULL),(9,'rouge','M',2,'converse',3,NULL),(10,'bleu','XL',1,'adidas',10,0),(11,'blanc','M',1,'nike',11,NULL),(12,'noir','L',1,'puma',12,NULL),(13,'rouge','XL',2,'converse',13,NULL),(14,'vert','M',1,'adidas',14,NULL),(15,'bleu','L',1,'nike',15,NULL),(17,'noir','M',1,'converse',12,NULL),(18,'rouge','L',1,'adidas',12,NULL),(19,'vert','XL',1,'nike',12,NULL),(20,'bleu','M',2,'puma',20,NULL),(21,'rouge','L',1,'converse',6,0),(22,'blanc','XL',1,'nike',6,0),(23,'rouge','M',2,'nike',10,NULL),(24,'vert','L',2,'puma',24,NULL),(25,'blanc','XL',3,'converse',25,0),(26,'blanc','M',1,'adidas',26,NULL),(27,'noir','L',1,'nike',27,NULL),(28,'rouge','XL',1,'puma',28,NULL),(29,'noir','M',2,'converse',29,0),(30,'bleu','L',1,'adidas',30,NULL);
 /*!40000 ALTER TABLE `details_commande` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -87,10 +87,11 @@ CREATE TABLE `livraison` (
   `id_livraison` int NOT NULL AUTO_INCREMENT,
   `frais` int NOT NULL DEFAULT '0',
   `id_commande` int NOT NULL,
+  `date_livraison` datetime DEFAULT NULL,
   PRIMARY KEY (`id_livraison`),
   KEY `relationLivraisonCommande` (`id_commande`),
   CONSTRAINT `relationLivraisonCommande` FOREIGN KEY (`id_commande`) REFERENCES `commande` (`id_commande`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -99,6 +100,7 @@ CREATE TABLE `livraison` (
 
 LOCK TABLES `livraison` WRITE;
 /*!40000 ALTER TABLE `livraison` DISABLE KEYS */;
+INSERT INTO `livraison` VALUES (13,3000,2,'2024-01-14 14:15:00'),(14,3000,5,'2024-01-19 11:20:00'),(15,3000,9,'2024-01-28 15:00:00'),(16,3000,15,'2024-02-13 10:45:00'),(17,3000,29,'2024-03-21 10:00:00'),(20,3000,3,'2024-01-15 09:00:00'),(21,3000,4,'2024-01-18 16:45:00'),(22,3000,6,'2024-01-21 13:10:00'),(23,3000,7,'2024-01-23 17:30:00'),(24,3000,8,'2024-01-25 10:00:00'),(25,3000,10,'2024-01-31 12:00:00'),(26,3000,11,'2024-02-04 09:30:00'),(27,3000,12,'2024-02-06 14:00:00'),(28,3000,13,'2024-02-08 11:15:00'),(29,3000,14,'2024-02-11 16:20:00'),(30,3000,19,'2024-02-23 14:45:00'),(31,3000,20,'2024-02-25 11:30:00'),(32,3000,23,'2024-03-04 13:00:00'),(33,3000,24,'2024-03-08 15:30:00'),(34,3000,25,'2024-03-11 09:45:00'),(35,3000,26,'2024-03-13 14:20:00'),(36,3000,27,'2024-03-15 11:00:00'),(37,3000,28,'2024-03-18 16:30:00'),(38,3000,30,'2024-03-23 13:15:00');
 /*!40000 ALTER TABLE `livraison` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -149,7 +151,7 @@ CREATE TABLE `stock` (
 
 LOCK TABLES `stock` WRITE;
 /*!40000 ALTER TABLE `stock` DISABLE KEYS */;
-INSERT INTO `stock` VALUES (1,'noir','M',50,20000),(2,'noir','L',23,20000),(3,'noir','XL',20,23000),(4,'blanc','M',40,20000),(5,'blanc','L',25,20000),(6,'blanc','XL',8,23000),(7,'rouge','M',10,20000),(8,'rouge','L',10,20000),(9,'rouge','XL',5,23000),(10,'bleu','M',35,20000),(11,'bleu','L',20,20000),(12,'bleu','XL',10,23000),(13,'vert','M',15,20000),(14,'vert','L',15,20000),(15,'vert','XL',5,23000);
+INSERT INTO `stock` VALUES (1,'noir','M',49,20000),(2,'noir','L',23,20000),(3,'noir','XL',20,23000),(4,'blanc','M',40,20000),(5,'blanc','L',25,20000),(6,'blanc','XL',8,23000),(7,'rouge','M',10,20000),(8,'rouge','L',10,20000),(9,'rouge','XL',5,23000),(10,'bleu','M',35,20000),(11,'bleu','L',20,20000),(12,'bleu','XL',10,23000),(13,'vert','M',15,20000),(14,'vert','L',7,20000),(15,'vert','XL',5,23000);
 /*!40000 ALTER TABLE `stock` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -170,7 +172,7 @@ CREATE TABLE `user` (
   `status` enum('active','inactive') DEFAULT 'inactive',
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -179,7 +181,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (2,'Benali','s.benali@mail.com','pass123','client','0340848147','active'),(3,'El Fassi','o.elfassi@mail.com','pass123','client','0377196412','active'),(4,'Dubois','m.dubois@mail.com','pass123','client','0379098518','inactive'),(5,'Martin','p.martin@mail.com','pass123','client','0378104140','inactive'),(6,'Tazi','l.tazi@mail.com','pass123','client','0342091999','inactive'),(7,'Alaoui','k.alaoui@mail.com','pass123','client','0386810723','inactive'),(8,'Chraibi','n.chraibi@mail.com','pass123','client','0370575762','inactive'),(9,'Moreau','s.moreau@mail.com','pass123','client','0349642968','inactive'),(10,'Bennani','h.bennani@mail.com','pass123','client','0388034546','active'),(11,'Idrissi','s.idrissi@mail.com','pass123','client','0335869676','inactive'),(12,'Garcia','c.garcia@mail.com','pass123','client','0389212937','inactive'),(13,'Berrada','y.berrada@mail.com','pass123','client','0332218718','inactive'),(14,'Lahlou','a.lahlou@mail.com','pass123','client','0349239214','inactive'),(15,'Dupont','j.dupont@mail.com','pass123','client','0375576612','inactive'),(26,'Randria','sedera2001@gmail.com','00000','client','0342182764','inactive');
+INSERT INTO `user` VALUES (2,'Benali','s.benali@mail.com','pass123','client','0340848147','active'),(3,'El Fassi','o.elfassi@mail.com','pass123','client','0377196412','active'),(4,'Dubois','m.dubois@mail.com','pass123','client','0379098518','inactive'),(5,'Martin','p.martin@mail.com','pass123','client','0378104140','inactive'),(6,'Tazi','l.tazi@mail.com','pass123','client','0342091999','inactive'),(7,'Alaoui','k.alaoui@mail.com','pass123','client','0386810723','inactive'),(8,'Chraibi','n.chraibi@mail.com','pass123','client','0370575762','inactive'),(9,'Moreau','s.moreau@mail.com','pass123','client','0349642968','inactive'),(10,'Bennani','h.bennani@mail.com','pass123','client','0388034546','active'),(11,'Idrissi','s.idrissi@mail.com','pass123','client','0335869676','inactive'),(12,'Garcia','c.garcia@mail.com','pass123','client','0389212937','inactive'),(13,'Berrada','y.berrada@mail.com','pass123','client','0332218718','inactive'),(14,'Lahlou','a.lahlou@mail.com','pass123','client','0349239214','inactive'),(15,'Dupont','j.dupont@mail.com','pass123','client','0375576612','inactive'),(26,'Randria','sedera2001@gmail.com','00000','admin','0342182764','active'),(27,'sederakely','dd@gmail.com','00000','assistant','0342182764','active');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -234,4 +236,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-17 14:00:34
+-- Dump completed on 2026-12-18 12:49:52
