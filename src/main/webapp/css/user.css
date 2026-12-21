@@ -1,0 +1,294 @@
+/* ============================================================
+   user.css — Thème Vesti' Hommes et Minis
+   Style classique : crème, encre, doré
+   ============================================================ */
+
+:root {
+    --creme:        #f6f3ee;
+    --blanc:        #ffffff;
+    --encre:        #1d1d1b;
+    --gris:         #6b6b66;
+    --gris-clair:   #dcd6cc;
+    --dore:         #c9a227;
+    --rouge:        #b33a3a;
+    --rouge-fond:   #fbeeee;
+    --vert:         #2f7d4f;
+    --vert-fond:    #eef7f1;
+    --orange:       #b37700;
+    --orange-fond:  #fdf4e3;
+    --bleu:         #2c5578;
+    --bleu-fond:    #eef3f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px 32px 60px;
+    background-color: var(--creme);
+    color: var(--encre);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 18px 0 14px;
+    border-bottom: 2px solid var(--encre);
+    padding-bottom: 8px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin: 24px 0 10px;
+    border-left: 4px solid var(--dore);
+    padding-left: 10px;
+}
+
+h3 {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 18px 0 8px;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gris-clair);
+    padding-bottom: 4px;
+}
+
+a {
+    color: var(--encre);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gris-clair);
+}
+a:hover { color: var(--dore); border-bottom-color: var(--dore); }
+
+/* ---------- Barre de navigation ---------- */
+.topbar {
+    text-align: right;
+    font-size: 13px;
+    color: var(--gris);
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--gris-clair);
+    margin-bottom: 14px;
+}
+.topbar strong { color: var(--encre); font-weight: bold; }
+.topbar a { margin: 0 4px; }
+.topbar a.active {
+    font-weight: bold;
+    color: var(--encre);
+    border-bottom: 1px solid var(--dore);
+}
+
+/* ---------- Bandeau de sélection wizard ---------- */
+.wizard-banner {
+    background: var(--bleu-fond);
+    border: 1px solid #b8cce0;
+    border-left: 4px solid var(--bleu);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    color: var(--bleu);
+    font-size: 14px;
+}
+.wizard-banner strong { color: var(--encre); }
+.wizard-banner a {
+    color: var(--bleu);
+    font-weight: bold;
+    border-bottom: 1px solid var(--bleu);
+    margin-left: 8px;
+}
+
+/* ---------- Cartes ---------- */
+.card-box {
+    background: var(--blanc);
+    border: 1px solid var(--gris-clair);
+    border-radius: 4px;
+    padding: 18px 22px 22px;
+    margin-bottom: 22px;
+}
+
+/* ---------- Recherche ---------- */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    background: var(--blanc);
+    border: 1px solid var(--gris-clair);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+.search-form label {
+    display: block;
+    font-size: 13px;
+    color: var(--gris);
+    margin-bottom: 4px;
+    width: 100%;
+}
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ---------- Formulaires ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--encre);
+    background: var(--creme);
+    border: 1px solid var(--gris-clair);
+    border-radius: 3px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--dore);
+    background: var(--blanc);
+}
+
+.form-row {
+    margin: 8px 0;
+}
+.form-row label {
+    display: inline-block;
+    width: 120px;
+    font-size: 14px;
+    color: var(--gris);
+    font-weight: bold;
+}
+
+/* ---------- Boutons ---------- */
+.btn,
+button {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 3px;
+    border: 1px solid var(--encre);
+    background: var(--blanc);
+    color: var(--encre);
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.15s, color 0.15s;
+}
+.btn:hover,
+button:hover { background: var(--encre); color: var(--blanc); }
+
+.btn-add,
+button.btn-add {
+    border-color: var(--vert);
+    color: var(--vert);
+}
+.btn-add:hover,
+button.btn-add:hover { background: var(--vert); color: var(--blanc); }
+
+.btn-link {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--encre);
+    border-radius: 3px;
+    background: var(--blanc);
+    color: var(--encre);
+    font-size: 13px;
+    text-decoration: none;
+}
+.btn-link:hover {
+    background: var(--encre);
+    color: var(--blanc);
+    border-bottom-color: var(--encre);
+}
+
+/* ---------- Tables ---------- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+    background: var(--blanc);
+    font-size: 14px;
+    border: 1px solid var(--gris-clair);
+}
+
+thead th {
+    background: var(--creme);
+    color: var(--gris);
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--gris-clair);
+}
+
+tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--gris-clair);
+    vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--creme); }
+
+/* ---------- Badges de statut / rôle ---------- */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+.badge-active   { background: var(--vert-fond);   color: var(--vert); }
+.badge-inactive { background: var(--rouge-fond);  color: var(--rouge); }
+
+.badge-admin     { background: var(--orange-fond); color: var(--orange); }
+.badge-assistant { background: var(--bleu-fond);   color: var(--bleu); }
+.badge-client    { background: var(--creme);       color: var(--gris); }
+
+/* ---------- Encadré info (assistant) ---------- */
+.info-note {
+    background: var(--bleu-fond);
+    border: 1px solid #b8cce0;
+    border-left: 4px solid var(--bleu);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--bleu);
+    font-style: italic;
+}
+.info-note strong { color: var(--encre); font-style: normal; }
+
+/* ---------- Actions dans les cellules ---------- */
+.actions-cell a {
+    display: inline-block;
+    padding: 2px 6px;
+    border-bottom: none;
+    font-size: 16px;
+}
+.actions-cell a:hover { background: var(--creme); border-radius: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    body { padding: 16px 12px 40px; }
+    .form-row label { display: block; width: auto; margin-bottom: 2px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select { width: 100%; }
+    .search-form { flex-direction: column; align-items: stretch; }
+}

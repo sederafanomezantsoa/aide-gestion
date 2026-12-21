@@ -7,15 +7,20 @@ import java.util.*;
 public class StockDAO {
     private Connection conn;
 
-    public StockDAO() { try {
-		this.conn = Connector.getConnection();
-	} catch (ClassNotFoundException | SQLException e) {
-		e.printStackTrace();
-	} }
+    public StockDAO() {
+        try { this.conn = Connector.getConnection(); }
+        catch (ClassNotFoundException | SQLException e) { e.printStackTrace(); }
+    }
+
+    public void fermer() {
+        try { if (conn != null && !conn.isClosed()) conn.close(); }
+        catch (SQLException e) { e.printStackTrace(); }
+    }
 
     private Stock map(ResultSet rs) throws SQLException {
-        return new Stock(rs.getInt("id_stock"), rs.getString("couleur"), rs.getString("taille"),
-                rs.getInt("nombre"),rs.getInt("prix_unitaire"));
+        return new Stock(rs.getInt("id_stock"), rs.getString("couleur"),
+                         rs.getString("taille"), rs.getInt("nombre"),
+                         rs.getInt("prix_unitaire"));
     }
 
     public int ajouter(Stock s) throws SQLException {
@@ -36,8 +41,19 @@ public class StockDAO {
         try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM stock WHERE id_stock = ?")) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-            	Stock stock = map(rs);
-                return stock;
+                return rs.next() ? map(rs) : null;
+            }
+        }
+    }
+
+    /* NOUVEAU : trouver un stock par couple (couleur, taille) */
+    public Stock trouverParCouleurTaille(String couleur, String taille) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+                "SELECT * FROM stock WHERE couleur = ? AND taille = ?")) {
+            ps.setString(1, couleur);
+            ps.setString(2, taille);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? map(rs) : null;
             }
         }
     }
@@ -50,49 +66,38 @@ public class StockDAO {
         }
         return liste;
     }
-    
-    public List<Stock> trouverTous(String taille,String couleur,int nombre) throws SQLException {
+
+    public List<Stock> trouverTous(String taille, String couleur, int nombre) throws SQLException {
         List<Stock> liste = new ArrayList<>();
-        
-        if(taille.equals("all") && couleur.equals("all") && nombre >=0) {
-        	liste = trouverTous();
-        }
-        else if (taille.equals("all")) {
-        	String sql = "SELECT * FROM stock where couleur = ?";
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            	ps.setString(1,couleur);
-            	ResultSet rs = ps.executeQuery();
-                while (rs.next()) liste.add(map(rs));
+        if (taille.equals("all") && couleur.equals("all") && nombre >= 0) {
+            liste = trouverTous();
+        } else if (taille.equals("all")) {
+            try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM stock WHERE couleur = ?")) {
+                ps.setString(1, couleur);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) liste.add(map(rs));
+                }
             }
-        }
-        else if(couleur.equals("all")) {
-            String sql = "SELECT * FROM stock where taille=?";
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            	ps.setString(1,taille);
-            	ResultSet rs = ps.executeQuery();
-            	
-                while (rs.next()) {
-                	liste.add(map(rs)) ;
+        } else if (couleur.equals("all")) {
+            try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM stock WHERE taille = ?")) {
+                ps.setString(1, taille);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) liste.add(map(rs));
+                }
+            }
+        } else if (nombre >= 0) {
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT * FROM stock WHERE nombre >= ? AND couleur = ? AND taille = ?")) {
+                ps.setInt(1, nombre);
+                ps.setString(2, couleur);
+                ps.setString(3, taille);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) liste.add(map(rs));
                 }
             }
         }
-        else if (nombre>=0) {
-        	
-            String sql = "SELECT * FROM stock where nombre >= ? AND couleur = ? AND taille = ?";
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            	ps.setInt(1,nombre);
-            	ps.setString(2, couleur);
-            	ps.setString(3, taille);
-            	ResultSet rs = ps.executeQuery();
-                while (rs.next()) liste.add(map(rs));
-            }
-        }
-        else {
-        	System.out.println("erreur ao @ sql service stock");
-        }
         return liste;
     }
-    
 
     public List<Stock> trouverDisponibles() throws SQLException {
         List<Stock> liste = new ArrayList<>();

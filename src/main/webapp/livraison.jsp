@@ -9,27 +9,12 @@
 <head>
 <meta charset="UTF-8">
 <title>Livraisons</title>
-<style>
-    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
-    th, td { border: 1px solid #ccc; padding: 6px; vertical-align: middle; }
-    th { background: #f0f0f0; }
-    .btn { padding: 4px 8px; cursor: pointer; border-radius: 3px; }
-    .btn-ok { background: #d4edda; border: 1px solid #28a745; }
-    .btn-ko { background: #f8d7da; border: 1px solid #dc3545; }
-    .btn-wait { background: #fff3cd; border: 1px solid #ffc107; }
-    .inline { display: inline-block; margin: 2px 0; }
-    tr.attente { background: #fffbea; }
-    tr.Ok      { background: #f0fff4; }
-    tr.annule  { background: #fdf0f0; color: #888; }
-    .badge { padding: 2px 6px; border-radius: 10px; font-size: 12px; }
-    .badge-attente { background: #ffc107; color: #333; }
-    .badge-Ok      { background: #28a745; color: white; }
-    .badge-annule  { background: #6c757d; color: white; }
-</style>
+<link rel="stylesheet" href="css/livraison.css">
 </head>
 <body>
 
-<div style="text-align:right; padding:5px; border-bottom:1px solid #ccc; margin-bottom:10px;">
+<!-- ============ EN-TÊTE ============ -->
+<div class="topbar">
     Connecté : <strong><c:out value="${sessionScope.userConnecte.nom}"/></strong>
     (<c:out value="${sessionScope.userConnecte.role}"/>)
     &nbsp;|&nbsp;
@@ -37,7 +22,9 @@
     &nbsp;|&nbsp;
     <a href="${pageContext.request.contextPath}/UserServlet">Utilisateurs</a>
     &nbsp;|&nbsp;
-    <a href="${pageContext.request.contextPath}/LivraisonServlet"><strong>Livraisons</strong></a>
+    <a href="${pageContext.request.contextPath}/LivraisonServlet" class="active">Livraisons</a>
+    &nbsp;|&nbsp;
+    <a href="${pageContext.request.contextPath}/StockServlet">Stock</a>
     &nbsp;|&nbsp;
     <a href="${pageContext.request.contextPath}/LogoutServlet">Déconnexion</a>
 </div>
@@ -45,15 +32,27 @@
 <h1>Livraisons</h1>
 
 <c:if test="${not empty erreur}">
-    <p style="color:red;"><c:out value="${erreur}"/></p>
+    <div class="flash-err"><c:out value="${erreur}"/></div>
 </c:if>
 
-<p>
-    <strong>${nbAttente}</strong> en attente |
-    <strong>${nbAutres}</strong> traitées |
-    Total : <strong>${livraisons.size()}</strong>
-</p>
+<!-- ============ SYNTHÈSE ============ -->
+<div class="summary-strip">
+    <div class="summary-card attente">
+        <div class="label">En attente</div>
+        <div class="value">${nbAttente}</div>
+    </div>
+    <div class="summary-card traitee">
+        <div class="label">Traitées</div>
+        <div class="value">${nbAutres}</div>
+    </div>
+    <div class="summary-card total">
+        <div class="label">Total</div>
+        <div class="value">${livraisons.size()}</div>
+    </div>
+</div>
 
+<!-- ============ TABLE ============ -->
+<div class="card-box">
 <c:choose>
     <c:when test="${empty livraisons}">
         <p>Aucune livraison enregistrée.</p>
@@ -82,7 +81,7 @@
                     <td>#<c:out value="${v['idCommande']}"/></td>
                     <td>
                         <c:out value="${v['nomClient']}"/><br>
-                        <small><c:out value="${v['emailClient']}"/></small>
+                        <small style="color:#6b6b66;"><c:out value="${v['emailClient']}"/></small>
                     </td>
                     <td><c:out value="${v['lieu']}"/></td>
                     <td><c:out value="${v['dateCommande']}"/></td>
@@ -101,13 +100,17 @@
                               method="post" class="inline">
                             <input type="hidden" name="idLivraison" value="${v['idLivraison']}">
                             <input type="number" name="frais" min="3000" step="100"
-                                   value="${v['frais']}" required style="width:80px;">
+                                   value="${v['frais']}" required class="input-num-sm">
                             <button type="submit" name="action" value="modifierFrais"
                                     class="btn">💾</button>
                         </form>
                     </td>
                     <td><c:out value="${v['total']}"/> Ar</td>
-                    <td><span class="badge badge-${v['statut']}"><c:out value="${v['statut']}"/></span></td>
+                    <td>
+                        <span class="badge badge-${cls}">
+                            <c:out value="${v['statut']}"/>
+                        </span>
+                    </td>
                     <td>
                         <form action="${pageContext.request.contextPath}/LivraisonServlet"
                               method="post" class="inline"
@@ -145,6 +148,7 @@
         </table>
     </c:otherwise>
 </c:choose>
+</div>
 
 </body>
 </html>

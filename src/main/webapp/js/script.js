@@ -1,9 +1,3 @@
-fetch("fichierHtml/header.html")
-    .then(reponse => reponse.text())
-    .then(html => {
-        document.getElementById('index-header').innerHTML=html;
-    })
-    .catch(error => console.error(error));
 fetch("fichierHtml/footer.html")
     .then(reponse => reponse.text())
     .then(html=>{

@@ -82,4 +82,18 @@ public class MarqueDAO {
             ps.executeUpdate();
         }
     }
+    public void fermer() {
+        try { if (conn != null && !conn.isClosed()) conn.close(); }
+        catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    public Marque trouverParMarque(String marque) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+                "SELECT id_marque, marque FROM marque WHERE LOWER(marque) = LOWER(?)")) {
+            ps.setString(1, marque);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? map(rs) : null;
+            }
+        }
+    }
 }

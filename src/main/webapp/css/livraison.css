@@ -1,0 +1,276 @@
+/* ============================================================
+   livraison.css — Thème Vesti' Hommes et Minis
+   Style classique : crème, encre, doré
+   ============================================================ */
+
+:root {
+    --creme:        #f6f3ee;
+    --blanc:        #ffffff;
+    --encre:        #1d1d1b;
+    --gris:         #6b6b66;
+    --gris-clair:   #dcd6cc;
+    --dore:         #c9a227;
+    --rouge:        #b33a3a;
+    --rouge-fond:   #fbeeee;
+    --vert:         #2f7d4f;
+    --vert-fond:    #eef7f1;
+    --orange:       #b37700;
+    --orange-fond:  #fdf4e3;
+    --bleu:         #2c5578;
+    --bleu-fond:    #eef3f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px 32px 60px;
+    background-color: var(--creme);
+    color: var(--encre);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 18px 0 14px;
+    border-bottom: 2px solid var(--encre);
+    padding-bottom: 8px;
+}
+
+a {
+    color: var(--encre);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gris-clair);
+}
+a:hover { color: var(--dore); border-bottom-color: var(--dore); }
+
+/* ---------- Barre de navigation ---------- */
+.topbar {
+    text-align: right;
+    font-size: 13px;
+    color: var(--gris);
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--gris-clair);
+    margin-bottom: 14px;
+}
+.topbar strong { color: var(--encre); font-weight: bold; }
+.topbar a { margin: 0 4px; }
+.topbar a.active {
+    font-weight: bold;
+    color: var(--encre);
+    border-bottom: 1px solid var(--dore);
+}
+
+/* ---------- Messages d'erreur ---------- */
+.flash-err {
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    border-left: 4px solid var(--rouge);
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+/* ---------- Synthèse (KPIs) ---------- */
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 14px 0 22px;
+}
+
+.summary-card {
+    background: var(--blanc);
+    border: 1px solid var(--gris-clair);
+    border-top: 3px solid var(--gris-clair);
+    border-radius: 4px;
+    padding: 10px 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.summary-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gris);
+    margin-bottom: 4px;
+}
+
+.summary-card .value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.summary-card.total   { border-top-color: var(--bleu); }
+.summary-card.total .value   { color: var(--bleu); }
+
+.summary-card.attente { border-top-color: var(--orange); }
+.summary-card.attente .value { color: var(--orange); }
+
+.summary-card.traitee { border-top-color: var(--vert); }
+.summary-card.traitee .value { color: var(--vert); }
+
+/* ---------- Carte du tableau ---------- */
+.card-box {
+    background: var(--blanc);
+    border: 1px solid var(--gris-clair);
+    border-radius: 4px;
+    padding: 16px 18px 20px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+}
+
+/* ---------- Table ---------- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 4px;
+    background: var(--blanc);
+    font-size: 14px;
+    border: 1px solid var(--gris-clair);
+}
+
+thead th {
+    background: var(--creme);
+    color: var(--gris);
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    text-align: left;
+    padding: 9px 8px;
+    border-bottom: 2px solid var(--gris-clair);
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--gris-clair);
+    vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--creme); }
+
+/* ---------- Lignes selon statut ---------- */
+tr.attente {
+    background: #fffcf2;
+    border-left: 3px solid var(--orange);
+}
+tr.attente:hover { background: #fdf6e3; }
+
+tr.Ok {
+    background: #f8fdf9;
+    border-left: 3px solid var(--vert);
+}
+tr.Ok:hover { background: var(--vert-fond); }
+
+tr.annule {
+    background: #fbf7f7;
+    color: #8a8a85;
+    border-left: 3px solid var(--gris-clair);
+}
+tr.annule:hover { background: #f6efef; }
+tr.annule .btn { opacity: 0.85; }
+
+/* ---------- Badges statut ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+.badge-attente { background: var(--orange-fond); color: var(--orange); }
+.badge-Ok      { background: var(--vert-fond);   color: var(--vert); }
+.badge-annule  { background: var(--creme);       color: var(--gris); }
+
+/* ---------- Formulaires inline ---------- */
+.inline {
+    display: inline-block;
+    margin: 2px 0;
+}
+
+input[type="datetime-local"],
+input[type="number"] {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 5px 7px;
+    color: var(--encre);
+    background: var(--creme);
+    border: 1px solid var(--gris-clair);
+    border-radius: 3px;
+    margin: 0 4px 0 0;
+    vertical-align: middle;
+}
+
+input[type="datetime-local"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--dore);
+    background: var(--blanc);
+}
+
+input.input-num-sm { width: 82px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--encre);
+    background: var(--blanc);
+    color: var(--encre);
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+    transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--encre); color: var(--blanc); }
+
+.btn-ok {
+    border-color: var(--vert);
+    color: var(--vert);
+}
+.btn-ok:hover { background: var(--vert); color: var(--blanc); }
+
+.btn-ko {
+    border-color: var(--rouge);
+    color: var(--rouge);
+}
+.btn-ko:hover { background: var(--rouge); color: var(--blanc); }
+
+.btn-wait {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+.btn-wait:hover { background: var(--orange); color: var(--blanc); }
+
+button:disabled,
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--creme);
+    color: var(--gris);
+    border-color: var(--gris-clair);
+}
+button:disabled:hover,
+.btn:disabled:hover {
+    background: var(--creme);
+    color: var(--gris);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    body { padding: 16px 12px 40px; }
+    .summary-strip { grid-template-columns: 1fr 1fr; }
+    .card-box { padding: 12px; }
+}
