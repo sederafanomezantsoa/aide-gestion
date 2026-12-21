@@ -144,4 +144,32 @@ public class ServiceStock {
         stats.put("nbFaibles",   nbFaibles);
         return stats;
     }
+    /** Liste filtrée par couleur et/ou taille. "all" = pas de filtre. */
+    public List<Stock> getStocksFiltres(String couleur, String taille) throws SQLException {
+        String c = (couleur == null || couleur.isBlank()) ? "all" : couleur;
+        String t = (taille  == null || taille.isBlank())  ? "all" : taille;
+
+        // Le DAO attend (taille, couleur, nombre)
+        List<Stock> list = stockDao.trouverTous(t, c, 0);
+
+        // Même tri que getTousStocks()
+        list.sort((a, b) -> {
+            int cmp = String.valueOf(a.getCouleur())
+                           .compareToIgnoreCase(String.valueOf(b.getCouleur()));
+            if (cmp != 0) return cmp;
+            return String.valueOf(a.getTaille()).compareTo(String.valueOf(b.getTaille()));
+        });
+        return list;
+    }
+
+    /** Toutes les couleurs existantes (y compris celles à stock 0), pour le filtre. */
+    public List<String> getToutesCouleurs() throws SQLException {
+        java.util.Set<String> set = new java.util.TreeSet<>();
+        for (Stock s : stockDao.trouverTous()) {
+            if (s.getCouleur() != null && !s.getCouleur().isBlank()) {
+                set.add(s.getCouleur());
+            }
+        }
+        return new ArrayList<>(set);
+    }
 }

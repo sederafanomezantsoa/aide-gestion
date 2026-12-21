@@ -268,4 +268,31 @@ tbody tr:hover { background: var(--creme); }
     form input[type="text"],
     form input[type="number"],
     form select { width: 100%; }
+   
+}
+/* ---------- Formulaire de filtre ---------- */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 10px 0 18px;
+    padding: 10px 14px;
+    background: var(--creme);
+    border: 1px solid var(--gris-clair);
+    border-radius: 4px;
+}
+
+.filter-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--gris);
+}
+
+.filter-form select {
+    min-width: 150px;
+}
+
+.filter-form .btn {
+    margin-left: 2px;
 }

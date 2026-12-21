@@ -1,4 +1,5 @@
 package servlet;
+import java.util.*;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -44,17 +45,38 @@ public class StockServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         if (!estAutorise(req, resp)) return;
+
         try {
-            req.setAttribute("stocks",  serviceStock.getTousStocks());
-            req.setAttribute("marques", serviceStock.getMarquesDispo());
-            req.setAttribute("tailles", ServiceStock.TAILLES);
-            req.setAttribute("stats",   serviceStock.getStatistiquesStock());   // ← la ligne ajoutée
+            /* ---- Filtres ---- */
+            String fc = req.getParameter("filtreCouleur");
+            String ft = req.getParameter("filtreTaille");
+            if (fc == null || fc.isBlank()) fc = "all";
+            if (ft == null || ft.isBlank()) ft = "all";
+
+            List<Stock> allStocks = serviceStock.getTousStocks();
+
+            List<Stock> stocks;
+            if ("all".equals(fc) && "all".equals(ft)) {
+                stocks = allStocks;
+            } else {
+                stocks = serviceStock.getStocksFiltres(fc, ft);
+            }
+
+            req.setAttribute("stocks",        stocks);
+            req.setAttribute("totalStocks",   allStocks.size());
+            req.setAttribute("couleurs",      serviceStock.getToutesCouleurs());
+            req.setAttribute("marques",       serviceStock.getMarquesDispo());
+            req.setAttribute("tailles",       ServiceStock.TAILLES);
+            req.setAttribute("stats",         serviceStock.getStatistiquesStock());
+            req.setAttribute("filtreCouleur", fc);
+            req.setAttribute("filtreTaille",  ft);
+
         } catch (Exception e) {
             e.printStackTrace();
             req.setAttribute("erreur", "Erreur chargement : " + e.getMessage());
         }
         req.getRequestDispatcher("/stock.jsp").forward(req, resp);
-    } 
+    }
     /* ---------- POST ---------- */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)

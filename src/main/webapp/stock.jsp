@@ -62,10 +62,45 @@
 </div>
 
 <!-- ============ SECTION STOCKS ============ -->
+<!-- ============ FILTRE STOCK ============ -->
+<form action="${pageContext.request.contextPath}/StockServlet"
+      method="get" class="filter-form">
+
+    <label for="filtreCouleur">Couleur :</label>
+    <select name="filtreCouleur" id="filtreCouleur">
+        <option value="all" ${filtreCouleur == 'all' ? 'selected' : ''}>
+            Toutes les couleurs
+        </option>
+        <c:forEach var="c" items="${couleurs}">
+            <option value="${c}" ${filtreCouleur == c ? 'selected' : ''}>
+                ${c}
+            </option>
+        </c:forEach>
+    </select>
+
+    <label for="filtreTaille">Taille :</label>
+    <select name="filtreTaille" id="filtreTaille">
+        <option value="all" ${filtreTaille == 'all' ? 'selected' : ''}>
+            Toutes les tailles
+        </option>
+        <c:forEach var="t" items="${tailles}">
+            <option value="${t}" ${filtreTaille == t ? 'selected' : ''}>
+                ${t}
+            </option>
+        </c:forEach>
+    </select>
+
+    <button type="submit" class="btn">Filtrer</button>
+    <a href="${pageContext.request.contextPath}/StockServlet" class="btn">
+        Réinitialiser
+    </a>
+</form>
 <div class="section">
     <h2>Stocks</h2>
 
-    <h3>➕ Ajouter un stock</h3>
+    <h3>
+    📋 Liste des stocks (${stocks.size()}<c:if test="${stocks.size() != totalStocks}"> sur ${totalStocks}</c:if>)
+	</h3>
     <form action="${pageContext.request.contextPath}/StockServlet" method="post">
         <input type="hidden" name="action" value="ajouterStock">
         <div class="form-row">
