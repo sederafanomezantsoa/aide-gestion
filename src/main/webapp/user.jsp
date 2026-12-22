@@ -31,7 +31,7 @@
     <a href="${pageContext.request.contextPath}/LogoutServlet">Déconnexion</a>
 </div>
 
-<!-- ============ BANDEAU WIZARD ============ -->
+<!--BANDEAU WIZARD -->
 <c:if test="${not empty sessionScope.contextSelection}">
     <div class="wizard-banner">
         <c:choose>
@@ -48,7 +48,7 @@
     </div>
 </c:if>
 
-<!-- ============ RECHERCHE ============ -->
+<!--  RECHERCHE-->
 <div class="card-box">
     <h2 id="rechercher">Rechercher un utilisateur</h2>
     <form action="${pageContext.request.contextPath}/UserServlet" method="post" class="search-form">
@@ -106,7 +106,7 @@
     </c:if>
 </div>
 
-<!-- ============ LISTE COMPLÈTE ============ -->
+<!--  LISTE COMPLÈTE -->
 <div class="card-box">
     <h2>Liste des utilisateurs</h2>
     <table>
@@ -150,7 +150,7 @@
     </table>
 </div>
 
-<!-- ============ AJOUTER UN UTILISATEUR ============ -->
+<!-- AJOUTER UN UTILISATEUR  -->
 <div class="card-box">
     <h1 id="ajouterUser">Ajouter un utilisateur</h1>
     <form action="${pageContext.request.contextPath}/UserServlet" method="post">

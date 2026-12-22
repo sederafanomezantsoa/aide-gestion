@@ -23,7 +23,7 @@ public class UserServlet extends HttpServlet {
 
     public UserServlet() { super(); }
 
-    /* ---------- Helpers rôle ---------- */
+    /*Helpers rôle */
     private User getCurrentUser(HttpServletRequest req) {
         HttpSession s = req.getSession(false);
         if (s == null) return null;
@@ -41,7 +41,6 @@ public class UserServlet extends HttpServlet {
         return u != null && ("admin".equals(u.getRole()) || "assistant".equals(u.getRole()));
     }
 
-    /* ---------- GET ---------- */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -106,7 +105,6 @@ public class UserServlet extends HttpServlet {
 		}
     }
 
-    /* ---------- POST ---------- */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -125,7 +123,6 @@ public class UserServlet extends HttpServlet {
 
         switch (action) {
 
-            /* ---------- MODIFIER ---------- */
             case "modifier": {
                 try {
                     int idUser = Integer.parseInt(request.getParameter("idUser"));
@@ -161,7 +158,7 @@ public class UserServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- SUPPRIMER ---------- */
+            /* SUPPRIMER - admin uniqmnt */
             case "supprimer": {
                 if (!estAdmin(request)) {
                     response.sendRedirect(request.getContextPath() + "/UserServlet");
@@ -183,7 +180,7 @@ public class UserServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- RECHERCHER ---------- */
+            /* RECHERCHER */
             case "rechercher": {
                 String mot = request.getParameter("motRecherche");
                 if (mot != null && !mot.isBlank()) {
@@ -195,7 +192,7 @@ public class UserServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- AJOUTER ---------- */
+
             case "ajouter": {
                 try {
                     String nom     = request.getParameter("nom");

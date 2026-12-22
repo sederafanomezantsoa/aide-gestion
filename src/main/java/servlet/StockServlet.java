@@ -40,14 +40,13 @@ public class StockServlet extends HttpServlet {
         req.getSession().setAttribute(key, value);
     }
 
-    /* ---------- GET ---------- */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         if (!estAutorise(req, resp)) return;
 
         try {
-            /* ---- Filtres ---- */
+            /*Filtre */
             String fc = req.getParameter("filtreCouleur");
             String ft = req.getParameter("filtreTaille");
             if (fc == null || fc.isBlank()) fc = "all";
@@ -77,7 +76,6 @@ public class StockServlet extends HttpServlet {
         }
         req.getRequestDispatcher("/stock.jsp").forward(req, resp);
     }
-    /* ---------- POST ---------- */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -92,7 +90,6 @@ public class StockServlet extends HttpServlet {
 
         switch (action) {
 
-            /* ---------- Ajouter un stock ---------- */
             case "ajouterStock": {
                 try {
                     String couleur = req.getParameter("couleur");
@@ -118,7 +115,6 @@ public class StockServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- Ajouter une marque ---------- */
             case "ajouterMarque": {
                 try {
                     String libelle = req.getParameter("marque");
@@ -135,7 +131,6 @@ public class StockServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- Modifier nombre d'un stock ---------- */
             case "modifierNombre": {
                 try {
                     int idStock = Integer.parseInt(req.getParameter("idStock"));
@@ -159,7 +154,6 @@ public class StockServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- Supprimer un stock ---------- */
             case "supprimerStock": {
                 try {
                     int idStock = Integer.parseInt(req.getParameter("idStock"));
@@ -175,7 +169,6 @@ public class StockServlet extends HttpServlet {
                 break;
             }
 
-            /* ---------- Supprimer une marque ---------- */
             case "supprimerMarque": {
                 try {
                     int idMarque = Integer.parseInt(req.getParameter("idMarque"));

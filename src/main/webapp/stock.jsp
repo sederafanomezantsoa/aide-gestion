@@ -61,8 +61,8 @@
     </div>
 </div>
 
-<!-- ============ SECTION STOCKS ============ -->
-<!-- ============ FILTRE STOCK ============ -->
+<!-- STOCKS  -->
+<!-- FILTRE STOCK  -->
 <form action="${pageContext.request.contextPath}/StockServlet"
       method="get" class="filter-form">
 
@@ -189,7 +189,7 @@
     </c:choose>
 </div>
 
-<!-- ============ SECTION MARQUES ============ -->
+<!--  SECTION MARQUES -->
 <div class="section">
     <h2>Marques</h2>
 
